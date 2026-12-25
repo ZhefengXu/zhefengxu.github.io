@@ -73,6 +73,23 @@
     ul,ol { margin:.6em 0 1em; padding-inline-start:1.45em }
     li { padding-left:.18em; margin-block:.45em }
     li::marker { color:var(--sea) }
+    #awards li { margin-block:.55em }
+    #awards [lang="zh-Hans"] {
+      display:inline-block; max-width:100%; vertical-align:baseline;
+      font:normal .94em/1.55 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+      color:var(--aside); line-break:strict
+    }
+    @media (max-width:42rem) {
+      #awards [lang="zh-Hans"] {
+        display:block; margin-top:.08rem; margin-inline-start:-.5em;
+        font-size:clamp(.875rem,4.35vw,1rem); text-wrap:balance
+      }
+      #awards li { margin-block:.85em }
+    }
+    @media (max-width:23rem) {
+      #awards li { text-wrap:balance }
+      #awards ul { padding-inline-start:1.15em }
+    }
     /* Papers & preprints */
     body.reading { background:#faf9f5 }
     .affiliation { background:white }
@@ -83,31 +100,47 @@
       max-width:48.8rem; margin-inline:auto; color:var(--ink);
       font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
     }
+    #publications { counter-reset:papers }
     #publications h2 {
-      font-size:1.08rem; line-height:1.55; font-weight:600; color:var(--green);
-      margin:0 0 1.25rem; padding-bottom:.55rem; border-bottom:1px solid #d5ded6;
-      letter-spacing:normal;
+      font-size:clamp(1.7rem,2.4vw,2.08rem); line-height:1.2; font-weight:650;
+      color:var(--ink); margin:0 0 1.65rem; letter-spacing:-.025em
     }
-    #publications ol { padding:0; list-style:none; margin:0; counter-reset:papers }
-    #publications li { position:relative; padding-left:2.15rem; margin:0 0 1.35rem; counter-increment:papers; break-inside:avoid }
+    #publications h3 {
+      font-size:clamp(1.09rem,1.42vw,1.22rem); line-height:1.4; font-weight:650;
+      color:var(--green); margin:2.55rem 0 1.18rem; padding-bottom:.56rem;
+      border-bottom:1px solid #c9d6ce; letter-spacing:-.012em; text-wrap:balance;
+      break-after:avoid
+    }
+    #publications h2 + h3 { margin-top:0 }
+    #publications ol { padding:0; list-style:none; margin:0 }
+    #publications li { position:relative; padding-left:2.15rem; margin:0 0 1.36rem; counter-increment:papers; break-inside:avoid }
     #publications li::before {
-      content:counter(papers,decimal-leading-zero); font-size:.8rem; color:#5a7267;
-      font-variant-numeric:tabular-nums; position:absolute; top:.27rem; left:0;
+      content:counter(papers,decimal-leading-zero); font-size:.84rem; color:#52695f;
+      font-variant-numeric:tabular-nums; position:absolute; top:.24rem; left:0
     }
     #publications a { text-underline-offset:.19em; text-decoration-color:#9bb8ad; text-decoration-thickness:1px }
     #publications .title {
       display:block; width:fit-content; color:var(--ink); font:normal 1.33rem/1.28 Georgia,"Times New Roman",serif;
-      text-decoration:none; text-wrap:pretty; overflow-wrap:anywhere;
+      text-decoration:none; text-wrap:pretty; overflow-wrap:anywhere
     }
-    #publications p { font-size:.92rem; color:var(--muted); margin:.22rem 0 0; text-wrap:wrap }
-    #publications p a { display:inline-block; max-width:100%; margin-right:.75rem; color:var(--paper-link) }
-    #publications p a[href^="https://doi.org/"] { margin-right:.72rem; text-wrap:balance }
+    #publications p { font-size:.94rem; color:var(--muted); margin:.22rem 0 0; text-wrap:pretty }
+    #publications p + p { margin-top:.09rem }
+    #publications p a { display:inline-block; max-width:100%; color:var(--paper-link) }
+    #publications p a:not(:last-child), #publications .end:not(:last-child) { margin-right:.72rem }
+    #publications p a.journal { display:inline; margin:0 }
+    #publications cite { font-style:italic }
+    #publications b { color:var(--ink); font-weight:650 }
+    #publications .end { white-space:nowrap }
+    #publications .pdf { margin-left:.35em; font-weight:550 }
     #publications a:is(:hover, :focus-visible) { text-decoration:underline; color:#064834 }
     #publications a:focus-visible { outline:2px solid var(--green); outline-offset:3px }
     @media (max-width:550px) {
+      #publications h2 { margin-bottom:1.28rem }
+      #publications h3 { margin:2.06rem 0 1rem }
       #publications li { padding-left:1.75rem }
       #publications .title { font-size:1.22rem }
-      #publications p { line-height:1.7 }
+      #publications p { line-height:1.62 }
+      #publications p a:not(:last-child), #publications .end:not(:last-child) { margin-right:.46rem }
     }
     .events { margin-top:1.65em }
     .events .entry { padding-block:1.28em }
@@ -167,6 +200,8 @@
     @media print {
       body.reading { background:white }
       #publications { max-width:none }
+      #publications h2 { font-size:16pt; margin-bottom:.75rem }
+      #publications h3 { font-size:12pt; margin:1.3rem 0 .6rem; padding-bottom:.3rem }
       #publications .title { font-size:12pt }
       #publications p { font-size:10pt }
       #publications li { margin-bottom:.8rem }
@@ -240,11 +275,11 @@
       <h2 id="awards-title">Awards and scholarships</h2>
       <h3>University of Science and Technology of China</h3>
       <ul>
-        <li>National Scholarship</li>
-        <li>Baosteel Scholarship</li>
-        <li>Outstanding Graduate of Anhui Province</li>
-        <li>Outstanding Graduate of the University</li>
-        <li>Academic Merit Scholarship (six times)</li>
+        <li>National Scholarship <span lang="zh-Hans">（博士研究生国家奖学金）</span></li>
+        <li>Baosteel Scholarship <span lang="zh-Hans">（宝钢奖学金）</span></li>
+        <li>Outstanding Graduate of Anhui Province <span lang="zh-Hans">（安徽省普通高等学校优秀毕业生）</span></li>
+        <li>Outstanding Graduate of the University <span lang="zh-Hans">（中国科学技术大学优秀毕业生）</span></li>
+        <li>Academic Merit Scholarship <span lang="zh-Hans">（研究生学业奖学金）</span></li>
       </ul>
     </section>
 
@@ -314,14 +349,29 @@
     <!-- PUBLICATIONS -->
     <section class="page" id="publications" aria-labelledby="papers">
       <h2 id="papers">Papers &amp; preprints</h2>
-      <ol role="list">
-        <!-- 复制一组 li 即可添加新文章。编号自动更新。 -->
+      <!-- 在相应分类中复制一组 li 即可添加新文章。编号跨分类连续更新。 -->
+
+      <h3 id="papers-analysis">Analysis on Metric Measure Spaces</h3>
+      <ol role="list" aria-labelledby="papers-analysis">
         <li>
-          <a class="title" href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">On the Fejes Tóth problem in dimension three</a>
-          <p>With Shibing Chen and Yeyao Hu. 2026.
-            <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">PDF</a>
-            <a href="https://github.com/ZhefengXu/On-the-Fejes-Toth-problem-in-dimension-three">GitHub</a>
-            <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth_Lean.zip">Lean</a>
+          <a class="title" href="https://doi.org/10.1007/s00526-024-02705-9">Sharp uncertainty principles on metric measure spaces</a>
+          <p>With Bang-Xian Han.</p>
+          <p><cite>Calc. Var. Partial Differential Equations</cite> <b>63</b> (2024), no.&nbsp;4, Paper&nbsp;No.&nbsp;104, <span class="end">16&nbsp;pp. <a class="pdf" href="https://link.springer.com/article/10.1007/s00526-024-02705-9" aria-label="PDF access for Sharp uncertainty principles on metric measure spaces on Springer Nature Link" title="View PDF options on Springer Nature Link">PDF</a></span></p>
+        </li>
+        <li>
+          <a class="title" href="https://doi.org/10.1007/s11118-024-10179-9">Maz’ya–Shaposhnikova Meet Bishop–Gromov</a>
+          <p>With Bang-Xian Han, Andrea Pinamonti, and Kilian Zambanini.</p>
+          <p><cite>Potential Anal.</cite> <b>63</b> (2025), no.&nbsp;2, <span class="end">513–529. <a class="pdf" href="https://link.springer.com/article/10.1007/s11118-024-10179-9" aria-label="PDF access for Maz’ya–Shaposhnikova Meet Bishop–Gromov on Springer Nature Link" title="View PDF options on Springer Nature Link">PDF</a></span> <a href="https://www.researchgate.net/publication/387490256_Maz%27ya-Shaposhnikova_Meet_Bishop-Gromov" title="Full text">ResearchGate</a></p>
+        </li>
+        <li>
+          <a class="title" href="https://doi.org/10.1007/s00526-026-03452-9">A new characterization of Sobolev spaces on Lipschitz differentiability spaces</a>
+          <p>With Bang-Xian Han and Zhuo-Nan Zhu.</p>
+          <p><cite>Calc. Var. Partial Differential Equations</cite> <b>65</b> (2026), no.&nbsp;12, Paper&nbsp;No.&nbsp;281, <span class="end">22&nbsp;pp. <a class="pdf" href="https://link.springer.com/article/10.1007/s00526-026-03452-9" aria-label="PDF access for A new characterization of Sobolev spaces on Lipschitz differentiability spaces on Springer Nature Link" title="View PDF options on Springer Nature Link">PDF</a></span></p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2602.06853">L²-Caffarelli–Kohn–Nirenberg inequalities on metric measure spaces</a>
+          <p>With Ye Zhang. 2026.
+            <a href="https://arxiv.org/abs/2602.06853">arXiv:2602.06853</a>
           </p>
         </li>
         <li>
@@ -331,10 +381,38 @@
             <a href="https://github.com/ZhefengXu/Sharp-Sobolev-stability-on-RCD-0-N-">GitHub</a>
           </p>
         </li>
+      </ol>
+
+      <h3 id="papers-transport">Optimal Transport and Submanifold Geometry</h3>
+      <ol role="list" aria-labelledby="papers-transport">
         <li>
-          <a class="title" href="https://arxiv.org/pdf/2612.32609">Ptolemy inequalities and upper curvature bounds</a>
-          <p>2026.
-            <a href="https://arxiv.org/abs/2612.32609">arXiv:2612.32609</a>
+          <a class="title" href="https://arxiv.org/pdf/2608.27248">Optimal Transport and the ABP Method in Higher Codimension</a>
+          <p>With Bang-Xian Han. 2026.
+            <a href="https://arxiv.org/abs/2608.27248">arXiv:2608.27248</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2610.13052">Sharp Sobolev inequalities on minimal immersions via optimal transport</a>
+          <p>With Zhuo-Nan Zhu. 2026.
+            <a href="https://arxiv.org/abs/2610.13052">arXiv:2610.13052</a>
+          </p>
+        </li>
+      </ol>
+
+      <h3 id="papers-convex">Convex Geometry and Isoperimetric Problems</h3>
+      <ol role="list" aria-labelledby="papers-convex">
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2605.09334">The Mahler Conjecture in Three Dimensions</a>
+          <p>With Shibing Chen, Yuanyuan Li, and Dongmeng Xi. 2026.
+            <a href="https://arxiv.org/abs/2605.09334">arXiv:2605.09334</a>
+            <a href="https://arxiv.org/abs/2605.09334v1" title="Earlier version of the non-symmetric case">Non-symmetric case</a>
+            <a href="https://arxiv.org/abs/2605.13795" title="Earlier version of the symmetric case">Symmetric case</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2606.30579">The many-body Blaschke–Santaló type inequality via optimal transport</a>
+          <p>With Shibing Chen, Yuanyuan Li, and Dongmeng Xi. 2026.
+            <a href="https://arxiv.org/abs/2606.30579">arXiv:2606.30579</a>
           </p>
         </li>
         <li>
@@ -345,16 +423,30 @@
           </p>
         </li>
         <li>
-          <a class="title" href="https://arxiv.org/pdf/2610.13052">Sharp Sobolev inequalities on minimal immersions via optimal transport</a>
-          <p>With Zhuo-Nan Zhu. 2026.
-            <a href="https://arxiv.org/abs/2610.13052">arXiv:2610.13052</a>
+          <a class="title" href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">On the Fejes Tóth problem in dimension three</a>
+          <p>With Shibing Chen and Yeyao Hu. 2026.
+            <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">PDF</a>
+            <a href="https://github.com/ZhefengXu/On-the-Fejes-Toth-problem-in-dimension-three">GitHub</a>
+            <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth_Lean.zip">Lean</a>
           </p>
         </li>
+      </ol>
+
+      <h3 id="papers-metric">Metric and Lorentzian Geometry</h3>
+      <ol role="list" aria-labelledby="papers-metric">
         <li>
-          <a class="title" href="https://arxiv.org/pdf/2608.27248">Optimal Transport and the ABP Method in Higher Codimension</a>
-          <p>With Bang-Xian Han. 2026.
-            <a href="https://arxiv.org/abs/2608.27248">arXiv:2608.27248</a>
+          <a class="title" href="https://arxiv.org/pdf/2601.21596">Lorentz meets Ptolemy</a>
+          <p>With Felix Rott and Matteo Zanardini. 2026.
+            <a href="https://arxiv.org/abs/2601.21596">arXiv:2601.21596</a>
           </p>
+          <p>To appear in <a class="journal" href="https://doi.org/10.1090/tran/9861" title="Transactions of the American Mathematical Society"><cite>Trans. Amer. Math. Soc.</cite></a></p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2606.17834">Total curvature and length estimates for timelike curves in Lorentzian length spaces</a>
+          <p>With Darius Erös and Felix Rott. 2026.
+            <a href="https://arxiv.org/abs/2606.17834">arXiv:2606.17834</a>
+          </p>
+          <p>To appear in <a class="journal" href="https://journals.sns.it/index.php/annaliscienze" title="Annali della Scuola Normale Superiore di Pisa – Classe di Scienze, Serie V"><cite>Ann. Sc. Norm. Super. Pisa Cl. Sci. (5)</cite></a>.</p>
         </li>
         <li>
           <a class="title" href="https://arxiv.org/pdf/2608.04718">Ideal points, directed completion and the case of the maximally extended Schwarzschild spacetime</a>
@@ -363,57 +455,9 @@
           </p>
         </li>
         <li>
-          <a class="title" href="https://arxiv.org/pdf/2606.30579">The many-body Blaschke–Santaló type inequality via optimal transport</a>
-          <p>With Shibing Chen, Yuanyuan Li, and Dongmeng Xi. 2026.
-            <a href="https://arxiv.org/abs/2606.30579">arXiv:2606.30579</a>
-          </p>
-        </li>
-        <li>
-          <a class="title" href="https://arxiv.org/pdf/2606.17834">Total curvature and length estimates for timelike curves in Lorentzian length spaces</a>
-          <p>With Darius Erös and Felix Rott. 2026.
-            <a href="https://arxiv.org/abs/2606.17834">arXiv:2606.17834</a>
-          </p>
-        </li>
-        <li>
-          <a class="title" href="https://arxiv.org/pdf/2605.09334">The Mahler Conjecture in Three Dimensions</a>
-          <p>With Shibing Chen, Yuanyuan Li, and Dongmeng Xi. 2026.
-            <a href="https://arxiv.org/abs/2605.09334">arXiv:2605.09334</a>
-            <a href="https://arxiv.org/abs/2605.09334v1" title="Earlier version of the non-symmetric case">Non-symmetric case</a>
-            <a href="https://arxiv.org/abs/2605.13795" title="Earlier version of the symmetric case">Symmetric case</a>
-          </p>
-        </li>
-        <li>
-          <a class="title" href="https://arxiv.org/pdf/2602.06853">L²-Caffarelli–Kohn–Nirenberg inequalities on metric measure spaces</a>
-          <p>With Ye Zhang. 2026.
-            <a href="https://arxiv.org/abs/2602.06853">arXiv:2602.06853</a>
-          </p>
-        </li>
-        <li>
-          <a class="title" href="https://arxiv.org/pdf/2601.21596">Lorentz meets Ptolemy</a>
-          <p>With Felix Rott and Matteo Zanardini. 2026.
-            <a href="https://arxiv.org/abs/2601.21596">arXiv:2601.21596</a>
-            <a href="https://doi.org/10.1090/tran/9861" title="Transactions of the American Mathematical Society (2026)">Trans. Amer. Math. Soc.</a>
-          </p>
-        </li>
-        <li>
-          <a class="title" href="https://arxiv.org/pdf/2504.16657">A new characterization of Sobolev spaces on Lipschitz differentiability spaces</a>
-          <p>With Bang-Xian Han and Zhuo-Nan Zhu. 2026.
-            <a href="https://arxiv.org/abs/2504.16657">arXiv:2504.16657</a>
-            <a href="https://doi.org/10.1007/s00526-026-03452-9" title="Calculus of Variations and Partial Differential Equations (2026)">Calc. Var. Partial Differential Equations.</a>
-          </p>
-        </li>
-        <li>
-          <a class="title" href="https://doi.org/10.1007/s11118-024-10179-9">Maz’ya–Shaposhnikova Meet Bishop–Gromov</a>
-          <p>With Bang-Xian Han, Andrea Pinamonti, and Kilian Zambanini. 2025.
-            <a href="https://doi.org/10.1007/s11118-024-10179-9" title="Potential Analysis 63 (2025), 513–529">Potential Anal.</a>
-            <a href="https://www.researchgate.net/publication/387490256_Maz%27ya-Shaposhnikova_Meet_Bishop-Gromov" title="Full text">ResearchGate</a>
-          </p>
-        </li>
-        <li>
-          <a class="title" href="https://arxiv.org/pdf/2309.00847">Sharp uncertainty principles on metric measure spaces</a>
-          <p>With Bang-Xian Han. 2024.
-            <a href="https://arxiv.org/abs/2309.00847">arXiv:2309.00847</a>
-            <a href="https://doi.org/10.1007/s00526-024-02705-9" title="Calculus of Variations and Partial Differential Equations 63 (2024), no. 4, article 104">Calc. Var. Partial Differential Equations.</a>
+          <a class="title" href="https://arxiv.org/pdf/2612.32609">Ptolemy inequalities and upper curvature bounds</a>
+          <p>2026.
+            <a href="https://arxiv.org/abs/2612.32609">arXiv:2612.32609</a>
           </p>
         </li>
       </ol>

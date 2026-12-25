@@ -4,83 +4,462 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zhe-Feng Xu | Mathematics, SISSA</title>
-  <meta name="description" content="Zhe-Feng Xu, postdoctoral researcher in mathematics at SISSA, Trieste. Papers and preprints in metric geometry, optimal transport, geometric analysis and Lorentzian geometry.">
+  <meta name="description" content="Zhe-Feng Xu, postdoctoral researcher in mathematics at SISSA, Trieste. Metric geometry, optimal transport, geometric inequalities and Lorentzian geometry. Curriculum vitae, papers, awards, invited talks, conferences and research visits.">
+  <meta name="author" content="Zhe-Feng Xu">
+  <meta name="theme-color" content="#007a92">
+  <link rel="canonical" href="https://zhefengxu.github.io/">
   <style>
-    :root { color-scheme:light; --green:#245344; --ink:#242f2b; --muted:#505e58; --link:#17604e; }
-    * {box-sizing:border-box}
-    body {margin:0; background:#faf9f5; color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-    main {max-width:52rem; margin:auto; padding:clamp(2rem,5vw,4rem) 1.6rem 4rem}
-    h1,.title {font-family:Georgia,"Times New Roman",serif}
-    h1 {margin:0 0 .72rem; color:var(--green); font-size:clamp(2.6rem,6vw,3.35rem); line-height:1.04; letter-spacing:-.034em; font-weight:normal}
-    p {margin:0}
-    header {color:var(--muted)}
-    nav {margin-top:.65rem; display:flex; flex-wrap:wrap; gap:.3rem 1.55rem}
-    a {color:var(--link); text-decoration:underline; text-underline-offset:.19em; text-decoration-color:#9bb8ad; text-decoration-thickness:1px}
-    a:hover, a:focus-visible {text-decoration:underline; color:#064834}
-    a:focus-visible {outline:2px solid var(--green); outline-offset:3px}
-    h2 {color:var(--green); font-size:1.08rem; margin:2.1rem 0 1.25rem; font-weight:600; padding-bottom:.55rem; border-bottom:1px solid #d5ded6}
-    ol {padding:0; list-style:none; margin:0; counter-reset:papers}
-    li {position:relative; padding-left:2.15rem; margin:0 0 1.35rem; counter-increment:papers; break-inside:avoid}
-    li::before {content:counter(papers,decimal-leading-zero); font-size:.8rem; color:#5a7267; font-variant-numeric:tabular-nums; position:absolute; top:.27rem; left:0}
-    .title {display:block; width:fit-content; color:var(--ink); font-size:1.33rem; line-height:1.28; text-decoration:none; text-wrap:pretty}
-    li p {font-size:.92rem; color:var(--muted); margin-top:.22rem}
-    li p a {display:inline-block; margin-right:.75rem}
-    @media(max-width:550px){main{padding-inline:1.15rem} li{padding-left:1.75rem} .title{font-size:1.22rem} h2{margin-top:1.75rem} li p{line-height:1.7}}
-    @media print {body{background:white} main{padding:0} a{text-decoration:none}}
+    :root {
+      color-scheme: light;
+      --sea: #007a92;
+      --link: #205679;
+      --text: #222628;
+      --rule: #ccdadd;
+      --aside: #46555b;
+      --gutter: clamp(1.25rem, 3.8vw, 4.5rem);
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      font: clamp(1.0625rem, 1.24vw, 1.23rem)/1.52 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #fff;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 98rem; margin-inline: auto; padding-inline: var(--gutter) }
+    a { color: var(--link); text-underline-offset: .14em; text-decoration-thickness: 1px }
+    a:hover { color: var(--sea); text-decoration-thickness: 2px }
+    a:focus-visible { outline: 3px solid #925404; outline-offset: 3px }
+    [tabindex="-1"]:focus { outline: none }
+    .skip { position:absolute; top:-8rem; left:1rem; background:white; padding:.7rem; z-index:1 }
+    .skip:focus { top:1rem }
+    .affiliation {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: clamp(4.3rem, 5.4vw, 5.3rem); color: #14191c;
+    }
+    .affiliation a { color: inherit; text-decoration: none }
+    .affiliation a:hover { color: var(--sea) }
+    .school { display: flex; align-items: baseline; gap: .31em; font-size: clamp(1.63rem, 2.45vw, 2.52rem); line-height: 1 }
+    .school b { font-weight: 800; letter-spacing: -.042em }
+    .school span { font-size: .86em; font-weight: 300; font-style: italic; letter-spacing: -.042em }
+    .area { font-size: clamp(1.05rem, 1.58vw, 1.6rem); font-weight: 700; letter-spacing: .025em; text-transform: uppercase }
+    .mast { color: #fff; background: var(--sea) }
+    h1 { font-size: clamp(2.4rem, 3.05vw, 3.15rem); line-height: 1.15; font-weight: 300; letter-spacing: -.025em; margin: 0; padding-block: .72em .44em }
+    h1 a, nav a { color: inherit; text-decoration: none }
+    h1 a:hover { color: inherit }
+    .mast a:focus-visible { outline: 3px solid #ffd372; outline-offset: -3px }
+    nav { display:flex; flex-wrap:wrap; align-items:stretch; font-size:clamp(1rem, 1.13vw, 1.11rem) }
+    nav a { font-weight: 700; line-height: 1.25; display: inline-flex; align-items: center; justify-content: center; padding: 1.07em 1.1em; text-align:center }
+    nav a:hover { background:#00657b; color:white }
+    nav a[aria-current] { background:#fff; color:var(--sea) }
+    main.wrap { padding-top:clamp(2.5rem, 3.65vw, 3.75rem); padding-bottom:5rem }
+    .page + .page { margin-top: 3rem }
+    .interactive .page { margin-top: 0 }
+    p { margin: 0 0 1em; text-wrap: pretty }
+    h2, h3 { margin: 1.25em 0 .58em; line-height: 1.19; color: var(--sea); letter-spacing: -.016em; text-wrap: pretty }
+    h2 { font-size:clamp(2rem, 2.55vw, 2.65rem); margin-top:0 }
+    h3 { font-size:clamp(1.44rem, 1.85vw, 1.88rem) }
+    .introduction { display:grid; grid-template-columns:minmax(0, 1fr) clamp(13.5rem, 22.2vw, 22rem); gap:clamp(1.75rem, 2.4vw, 3rem); align-items:start }
+    .portrait { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 40%; border-radius:50% }
+    .bio h2 { margin:1.04em 0 .56em; font-size:clamp(1.85rem, 2.39vw, 2.42rem) }
+    address { font-style:normal }
+    .resources { margin-top:1.35em; display:flex; gap:.3em 1.3em; flex-wrap:wrap }
+    .timeline { margin:0; border-top: 1px solid var(--rule) }
+    .entry { display:grid; grid-template-columns:clamp(13.5rem, 19.5vw, 18.5rem) minmax(0,1fr); column-gap:1.5rem; border-bottom:1px solid var(--rule); padding:1.04em 0; align-items:start }
+    dt { color:var(--aside); font-variant-numeric:tabular-nums }
+    dd { margin:0 }
+    dd strong { font-weight: 700 }
+    .detail { color:var(--aside); font-size:.94em }
+    ul,ol { margin:.6em 0 1em; padding-inline-start:1.45em }
+    li { padding-left:.18em; margin-block:.45em }
+    li::marker { color:var(--sea) }
+    /* Papers & preprints */
+    body.reading { background:#faf9f5 }
+    .affiliation { background:white }
+    header { background:white }
+    .reading nav a[aria-current] { background:#faf9f5 }
+    #publications {
+      --green:#245344; --ink:#242f2b; --muted:#505e58; --paper-link:#17604e;
+      max-width:48.8rem; margin-inline:auto; color:var(--ink);
+      font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    #publications h2 {
+      font-size:1.08rem; line-height:1.55; font-weight:600; color:var(--green);
+      margin:0 0 1.25rem; padding-bottom:.55rem; border-bottom:1px solid #d5ded6;
+      letter-spacing:normal;
+    }
+    #publications ol { padding:0; list-style:none; margin:0; counter-reset:papers }
+    #publications li { position:relative; padding-left:2.15rem; margin:0 0 1.35rem; counter-increment:papers; break-inside:avoid }
+    #publications li::before {
+      content:counter(papers,decimal-leading-zero); font-size:.8rem; color:#5a7267;
+      font-variant-numeric:tabular-nums; position:absolute; top:.27rem; left:0;
+    }
+    #publications a { text-underline-offset:.19em; text-decoration-color:#9bb8ad; text-decoration-thickness:1px }
+    #publications .title {
+      display:block; width:fit-content; color:var(--ink); font:normal 1.33rem/1.28 Georgia,"Times New Roman",serif;
+      text-decoration:none; text-wrap:pretty; overflow-wrap:anywhere;
+    }
+    #publications p { font-size:.92rem; color:var(--muted); margin:.22rem 0 0; text-wrap:wrap }
+    #publications p a { display:inline-block; max-width:100%; margin-right:.75rem; color:var(--paper-link) }
+    #publications p a[href^="https://doi.org/"] { margin-right:.72rem; text-wrap:balance }
+    #publications a:is(:hover, :focus-visible) { text-decoration:underline; color:#064834 }
+    #publications a:focus-visible { outline:2px solid var(--green); outline-offset:3px }
+    @media (max-width:550px) {
+      #publications li { padding-left:1.75rem }
+      #publications .title { font-size:1.22rem }
+      #publications p { line-height:1.7 }
+    }
+    .events { margin-top:1.65em }
+    .events .entry { padding-block:1.28em }
+    .events dd strong { font-size:1.1em }
+    #visit .entry { grid-template-columns:clamp(14rem, 19.5vw, 18.5rem) minmax(0, 1fr) }
+    #visit .place { display:block; margin-bottom:.72rem }
+    .visit-details { margin:0; display:grid; grid-template-columns:9.25em minmax(0,1fr); gap:.4rem 1.4rem }
+    .visit-details dt { font-weight:600; color:var(--aside) }
+    .visit-details dd { text-wrap:pretty }
+    .page { scroll-margin-block-start:1.6em }
+    .interactive .page { scroll-margin-block-start:100vh }
+    @media (max-width: 56rem) {
+      nav a { padding-inline:.83em }
+      .introduction { grid-template-columns:1fr minmax(10rem, 23vw); gap:1.4rem }
+      .entry { grid-template-columns:12rem minmax(0,1fr); column-gap:1.1rem }
+    }
+    @media (max-width: 53rem) {
+      nav { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); margin-inline:calc(-1 * var(--gutter)); font-size:.96rem }
+      nav a { min-height:2.9rem; padding:.76em .18em; grid-column:span 3; overflow-wrap:break-word }
+      nav a[href="#organized-conferences"] { grid-column:span 5 }
+      nav a[href="#invited-talks"], nav a[href="#publications"] { grid-column:span 4 }
+      nav #cv { grid-column:span 2 }
+    }
+    @media (max-width: 46rem) {
+      .affiliation { min-height:3.85rem }
+      .area { font-size:.9rem; letter-spacing:.015em }
+      .school { font-size:1.45rem }
+      h1 { font-size:2.16rem; padding:.66em 0 .56em }
+      .introduction { display:block }
+      .portrait { float:right; width:clamp(7.5rem,29vw,11rem); margin:.18em 0 .8em 1.2em }
+      .bio h2 { clear:both; margin-top:.98em }
+      main.wrap { padding-top:1.7rem; padding-bottom:3rem }
+      h2 { font-size:1.9rem }
+      h3 { margin-top:1.34em; font-size:1.4rem }
+      .entry { display:block }
+      dt { font-size:.92em; margin-bottom:.38em; color:#146478 }
+      .events .entry { padding-block:1.02em }
+      .events dd strong { font-size:1.045em }
+      .visit-details dt { margin:0 }
+    }
+    @media (max-width: 34rem) {
+      .visit-details { grid-template-columns:1fr; gap:.1rem }
+      .visit-details dd + dt { margin-top:.65rem }
+    }
+    @media (min-width:46.001rem) {
+      .portrait { grid-column:2; grid-row:1 }
+      .bio { grid-column:1; grid-row:1 }
+    }
+    @media (max-width: 25rem) {
+      .school { font-size:1.32rem }
+      .area { font-size:.775rem }
+      .portrait { width:6.25rem; margin-left:.85em }
+      nav { font-size:.875rem }
+      h1 { font-size:2rem }
+      h2,.bio h2 { font-size:1.66rem }
+    }
+    @media print {
+      body.reading { background:white }
+      #publications { max-width:none }
+      #publications .title { font-size:12pt }
+      #publications p { font-size:10pt }
+      #publications li { margin-bottom:.8rem }
+      .skip, nav, .affiliation, .portrait, .resources { display:none }
+      body { font-size:10.5pt; color:#000 }
+      .wrap { padding:0 }
+      .mast { background:white; color:#000 }
+      h1 { font-size:19pt; padding:0 }
+      main.wrap { padding:1rem 0 }
+      h2,.bio h2 { font-size:16pt }
+      h3 { font-size:13pt }
+      h2, h3 { break-after:avoid }
+      .entry, li { break-inside:avoid }
+      .entry { grid-template-columns:9rem 1fr; padding:.5em 0 }
+      .introduction { display:block }
+      a { color:inherit; text-decoration:none }
+    }
   </style>
 </head>
 <body>
-<main>
+  <a class="skip" href="#content">Skip to content</a>
   <header>
-    <h1>Zhe-Feng Xu</h1>
-    <p>Postdoctoral Researcher<br>Mathematics Area, SISSA, Trieste, Italy</p>
-    <nav aria-label="Contact and profile">
-      <a href="mailto:zxu@sissa.it">zxu@sissa.it</a>
-      <a href="https://github.com/ZhefengXu">GitHub</a>
-      <!-- 如需添加简历，请将 CV.pdf 上传到首页同一目录，然后去掉下一行首尾的注释符号。 -->
-      <!-- <a href="CV.pdf">CV</a> -->
-    </nav>
+    <div class="wrap affiliation">
+      <a class="school" href="https://www.sissa.it/en" aria-label="SISSA, Trieste"><b>SISSA</b><span>Trieste</span></a>
+      <a class="area" href="https://www.math.sissa.it/">Mathematics Area</a>
+    </div>
+    <div class="mast">
+      <div class="wrap">
+        <h1><a href="#home">Dr. Zhe-Feng Xu</a></h1>
+        <nav aria-label="Main navigation">
+          <a href="#home" aria-current="page">Home</a>
+          <a id="cv" href="CV__Zhefeng_Xu.pdf" type="application/pdf" target="_blank" rel="noopener" title="Curriculum vitae (PDF, opens in a new tab)">CV</a>
+          <a href="#awards">Awards</a>
+          <a href="#invited-talks">Invited Talks</a>
+          <a href="#organized-conferences">Organized Conferences</a>
+          <a href="#visit">Visit</a>
+          <a href="#publications">Publications</a>
+        </nav>
+      </div>
+    </div>
   </header>
-  <section aria-labelledby="papers">
-    <h2 id="papers">Papers &amp; preprints</h2>
-    <ol role="list">
-      <!-- 添加论文时，复制一整段 <li> 到 </li>，粘贴在这里并修改标题和链接。序号会自动更新。 -->
-      <li>
-        <a class="title" href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">On the Fejes Tóth problem in dimension three</a>
-        <p>With Shibing Chen and Yeyao Hu. 2026.
-          <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">PDF</a>
-          <a href="https://github.com/ZhefengXu/On-the-Fejes-Toth-problem-in-dimension-three">GitHub</a>
-          <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth_Lean.zip">Lean</a>
-        </p>
-      </li>
-      <li>
-        <a class="title" href="https://github.com/ZhefengXu/Sharp-Sobolev-stability-on-RCD-0-N-/blob/main/Sharp%20Sobolev%20stability%20under%20nonnegative%20Ricci%20curvature.pdf">Sharp Sobolev stability under nonnegative Ricci curvature</a>
-        <p>2026. <a href="https://github.com/ZhefengXu/Sharp-Sobolev-stability-on-RCD-0-N-/blob/main/Sharp%20Sobolev%20stability%20under%20nonnegative%20Ricci%20curvature.pdf">PDF</a>
-          <a href="https://github.com/ZhefengXu/Sharp-Sobolev-stability-on-RCD-0-N-">GitHub</a>
-        </p>
-      </li>
-      <li>
-        <a class="title" href="https://arxiv.org/pdf/2612.32609">Ptolemy inequalities and upper curvature bounds</a>
-        <p>2026. <a href="https://arxiv.org/abs/2612.32609">arXiv:2612.32609</a></p>
-      </li>
-      <li>
-        <a class="title" href="https://arxiv.org/pdf/2612.13811">The critical case of the spherical and Euclidean multi-bubble inequalities</a>
-        <p>2026. <a href="https://arxiv.org/abs/2612.13811">arXiv:2612.13811</a></p>
-      </li>
-      <li>
-        <a class="title" href="https://arxiv.org/pdf/2610.13052">Sharp Sobolev inequalities on minimal immersions via optimal transport</a>
-        <p>With Zhuo-Nan Zhu. 2026. <a href="https://arxiv.org/abs/2610.13052">arXiv:2610.13052</a></p>
-      </li>
-      <li>
-        <a class="title" href="https://arxiv.org/pdf/2606.17834">Total curvature and length estimates for timelike curves in Lorentzian length spaces</a>
-        <p>With Darius Erös and Felix Rott. 2026. <a href="https://arxiv.org/abs/2606.17834">arXiv:2606.17834</a></p>
-      </li>
-      <li>
-        <a class="title" href="https://arxiv.org/pdf/2601.21596">Lorentz meets Ptolemy</a>
-        <p>With Felix Rott and Matteo Zanardini. 2026. <a href="https://arxiv.org/abs/2601.21596">arXiv:2601.21596</a></p>
-      </li>
-    </ol>
-  </section>
-</main>
+
+  <main class="wrap" id="content" tabindex="-1">
+    <!-- HOME -->
+    <section class="page" id="home" aria-label="Home">
+      <div class="introduction">
+        <!-- 如需换成头像，把下面一行的 src 内容换成 photo.jpg，并将照片放在网页同一目录。 -->
+        <img class="portrait" src="data:image/svg+xml;base64,PHN2ZyB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSItMTAwMCAtMTAwMCAyMDAwIDIwMDAiPjxkZWZzPgo8ZyBpZD0ic2VjdG9yIj48cGF0aCBmaWxsPSIjZDJlZWY0IiBkPSJNNzE4LjEgMC4wQTM0NS44IDM0NS44IDAgMCAwIDc1MS41IDI0Mi4zQTE3NDYuMSAxNzQ2LjEgMCAwIDAgNDQ3LjggMjE1LjZBNzc3LjEgNzc3LjEgMCAwIDEgNzE4LjEgMC4wWk04NjguMiAtMzExLjZBMTEzLjQgMTEzLjQgMCAwIDEgODA2LjggLTM4OC41QTI1NC45IDI1NC45IDAgMCAwIDc1MS41IC0yNDIuM0E3NzcuMSA3NzcuMSAwIDAgMSA4NjguMiAtMzExLjZaTTg4OS44IC0yMjYuN0E5Ni4wIDk2LjAgMCAwIDEgODY4LjIgLTMxMS42QTc3Ny4xIDc3Ny4xIDAgMCAwIDc1MS41IC0yNDIuM0E0MzEuMyA0MzEuMyAwIDAgMCA4ODkuOCAtMjI2LjdaTTg2OC4yIDMxMS42QTc3Ny4xIDc3Ny4xIDAgMCAxIDc1MS41IDI0Mi4zQTI1NC45IDI1NC45IDAgMCAwIDgwNi44IDM4OC41QTExMy40IDExMy40IDAgMCAxIDg2OC4yIDMxMS42Wk04ODkuOCAyMjYuN0E5My43IDkzLjcgMCAwIDAgOTIwLjEgMjgwLjdBNDAuMCA0MC4wIDAgMCAxIDkzOS4wIDI0OC43QTM0NS44IDM0NS44IDAgMCAxIDg4OS44IDIyNi43Wk05NjEuOCAxOTQuM0E3Ny4wIDc3LjAgMCAwIDEgOTM1LjAgMTcyLjlBNTAuNSA1MC41IDAgMCAwIDk0NC43IDIxNS42QTMxLjUgMzEuNSAwIDAgMSA5NjEuOCAxOTQuM1pNODg5LjggMjI2LjdBMzQ1LjggMzQ1LjggMCAwIDAgOTM5LjAgMjQ4LjdBMzQuOSAzNC45IDAgMCAxIDk0NC43IDIxNS42QTE0MS40IDE0MS40IDAgMCAwIDg4OS44IDIyNi43Wk05NDguNiAxMjMuMEE1NC45IDU0LjkgMCAwIDAgOTM1LjAgMTcyLjlBNTcuMiA1Ny4yIDAgMCAxIDk2Ni4xIDE1My4wQTQ2LjEgNDYuMSAwIDAgMSA5NDguNiAxMjMuMFpNOTQyLjYgNjguN0E3Ny4wIDc3LjAgMCAwIDEgOTc2LjggNTAuMkEzOC45IDM4LjkgMCAwIDEgOTYxLjggMjEuNEE1Ny4yIDU3LjIgMCAwIDAgOTQyLjYgNjguN1pNOTQyLjYgNjguN0E1OS4xIDU5LjEgMCAwIDAgOTQ4LjYgMTIzLjBBNDUuMiA0NS4yIDAgMCAxIDk3Mi4wIDk2LjBBNjguNSA2OC41IDAgMCAxIDk0Mi42IDY4LjdaIi8+PHBhdGggZmlsbD0iI2FmZGZlOSIgZD0iTTg4OS44IC0yMjYuN0ExMzIuOCAxMzIuOCAwIDAgMCA4NjguMiAtMTE5LjdBMjM5LjMgMjM5LjMgMCAwIDEgNzUxLjUgLTI0Mi4zQTQzMS4zIDQzMS4zIDAgMCAwIDg4OS44IC0yMjYuN1pNODg5LjggLTIyNi43QTEzMi44IDEzMi44IDAgMCAwIDg2OC4yIC0xMTkuN0ExOTEuOSAxOTEuOSAwIDAgMSA5MzUuMCAtMTcyLjlBODUuNCA4NS40IDAgMCAxIDg4OS44IC0yMjYuN1pNODg5LjggMjI2LjdBNDMxLjMgNDMxLjMgMCAwIDAgNzUxLjUgMjQyLjNBNzc3LjEgNzc3LjEgMCAwIDAgODY4LjIgMzExLjZBOTYuMCA5Ni4wIDAgMCAxIDg4OS44IDIyNi43Wk04ODkuOCAyMjYuN0E4NS40IDg1LjQgMCAwIDEgOTM1LjAgMTcyLjlBMTkxLjkgMTkxLjkgMCAwIDEgODY4LjIgMTE5LjdBMTMyLjggMTMyLjggMCAwIDAgODg5LjggMjI2LjdaTTk0Mi42IC02OC43QTY4LjUgNjguNSAwIDAgMSA5NzIuMCAtOTYuMEE0NS4yIDQ1LjIgMCAwIDEgOTQ4LjYgLTEyMy4wQTU5LjEgNTkuMSAwIDAgMCA5NDIuNiAtNjguN1pNOTQyLjYgLTY4LjdBNTcuMiA1Ny4yIDAgMCAwIDk2MS44IC0yMS40QTM4LjkgMzguOSAwIDAgMSA5NzYuOCAtNTAuMkE3Ny4wIDc3LjAgMCAwIDEgOTQyLjYgLTY4LjdaTTk2MS44IDIxLjRBNDQuNyA0NC43IDAgMCAxIDk2MS44IC0yMS40QTI1NC45IDI1NC45IDAgMCAwIDg5NS41IDAuMEEyNTQuOSAyNTQuOSAwIDAgMCA5NjEuOCAyMS40Wk05NDguNiAtMTIzLjBBNDYuMSA0Ni4xIDAgMCAxIDk2Ni4xIC0xNTMuMEE1Ny4yIDU3LjIgMCAwIDEgOTM1LjAgLTE3Mi45QTU0LjkgNTQuOSAwIDAgMCA5NDguNiAtMTIzLjBaTTkxOS40IDMxNy4xQTM5LjYgMzkuNiAwIDAgMSA5MjAuMSAyODAuN0E4NS40IDg1LjQgMCAwIDAgODY4LjIgMzExLjZBMjM5LjMgMjM5LjMgMCAwIDEgOTE5LjQgMzE3LjFaTTg2OC4yIDMxMS42QTgxLjQgODEuNCAwIDAgMCA4NzkuOSAzNzUuMEE0NC43IDQ0LjcgMCAwIDEgOTA3LjUgMzQ2LjVBMTUzLjkgMTUzLjkgMCAwIDEgODY4LjIgMzExLjZaTTg2OC4yIDQxOC4xQTQ3LjQgNDcuNCAwIDAgMSA4NzkuOSAzNzUuMEExNDEuNCAxNDEuNCAwIDAgMCA4MDYuOCAzODguNUw4NjguMiA0MTguMVoiLz48cGF0aCBmaWxsPSIjODFjOWQ3IiBkPSJNMC4wIDAuMEw0NDcuOCAtMjE1LjZBOTY5LjAgOTY5LjAgMCAwIDAgNDQ3LjggMjE1LjZMMC4wIDAuMFpNNzE4LjEgLTAuMEE3NzcuMSA3NzcuMSAwIDAgMSA0NDcuOCAtMjE1LjZBMTc0Ni4xIDE3NDYuMSAwIDAgMCA3NTEuNSAtMjQyLjNBMzQ1LjggMzQ1LjggMCAwIDAgNzE4LjEgLTAuMFpNNjU4LjAgLTQzNi41QTI1NC45IDI1NC45IDAgMCAwIDgwNi44IC0zODguNUEyNTQuOSAyNTQuOSAwIDAgMCA3NTEuNSAtMjQyLjNBMjc3LjMgMjc3LjMgMCAwIDEgNjU4LjAgLTQzNi41Wk03MTguMSAtMC4wQTQzMS4zIDQzMS4zIDAgMCAxIDg2OC4yIC0xMTkuN0ExNDEuNCAxNDEuNCAwIDAgMCA4OTUuNSAwLjBMNzE4LjEgLTAuMFpNNzE4LjEgMC4wTDg5NS41IC0wLjBBMTQxLjQgMTQxLjQgMCAwIDAgODY4LjIgMTE5LjdBNDMxLjMgNDMxLjMgMCAwIDEgNzE4LjEgMC4wWk05NDIuNiAtNjguN0ExNTMuOSAxNTMuOSAwIDAgMSA4NjguMiAtMTE5LjdBMTQxLjQgMTQxLjQgMCAwIDAgODk1LjUgMC4wQTExMy40IDExMy40IDAgMCAxIDk0Mi42IC02OC43Wk05NDIuNiA2OC43QTExMy40IDExMy40IDAgMCAxIDg5NS41IC0wLjBBMTQxLjQgMTQxLjQgMCAwIDAgODY4LjIgMTE5LjdBMTUzLjkgMTUzLjkgMCAwIDEgOTQyLjYgNjguN1pNODg5LjggMjI2LjdBOTMuNyA5My43IDAgMCAwIDkyMC4xIDI4MC43QTg1LjQgODUuNCAwIDAgMCA4NjguMiAzMTEuNkE5Ni4wIDk2LjAgMCAwIDEgODg5LjggMjI2LjdaTTg4OS44IDIyNi43QTg1LjQgODUuNCAwIDAgMSA5MzUuMCAxNzIuOUE1MC41IDUwLjUgMCAwIDAgOTQ0LjcgMjE1LjZBMTQxLjQgMTQxLjQgMCAwIDAgODg5LjggMjI2LjdaTTg2OC4yIDMxMS42QTgxLjQgODEuNCAwIDAgMCA4NzkuOSAzNzUuMEExNDEuNCAxNDEuNCAwIDAgMCA4MDYuOCAzODguNUExMTMuNCAxMTMuNCAwIDAgMSA4NjguMiAzMTEuNlpNODY4LjIgLTQxOC4xTDgwNi44IC0zODguNUExNDEuNCAxNDEuNCAwIDAgMCA4NzkuOSAtMzc1LjBBNDcuNCA0Ny40IDAgMCAxIDg2OC4yIC00MTguMVpNODY4LjIgLTMxMS42QTE1My45IDE1My45IDAgMCAxIDkwNy41IC0zNDYuNUE0NC43IDQ0LjcgMCAwIDEgODc5LjkgLTM3NS4wQTgxLjQgODEuNCAwIDAgMCA4NjguMiAtMzExLjZaTTg4OS44IC0yMjYuN0ExNDEuNCAxNDEuNCAwIDAgMCA5NDQuNyAtMjE1LjZBMzQuOSAzNC45IDAgMCAxIDkzOS4wIC0yNDguN0EzNDUuOCAzNDUuOCAwIDAgMCA4ODkuOCAtMjI2LjdaTTk2MS44IC0xOTQuM0EzMS41IDMxLjUgMCAwIDEgOTQ0LjcgLTIxNS42QTUwLjUgNTAuNSAwIDAgMCA5MzUuMCAtMTcyLjlBNzcuMCA3Ny4wIDAgMCAxIDk2MS44IC0xOTQuM1pNOTE5LjQgLTMxNy4xQTIzOS4zIDIzOS4zIDAgMCAxIDg2OC4yIC0zMTEuNkE4NS40IDg1LjQgMCAwIDAgOTIwLjEgLTI4MC43QTM5LjYgMzkuNiAwIDAgMSA5MTkuNCAtMzE3LjFaTTg4OS44IC0yMjYuN0EzNDUuOCAzNDUuOCAwIDAgMSA5MzkuMCAtMjQ4LjdBNDAuMCA0MC4wIDAgMCAxIDkyMC4xIC0yODAuN0E5My43IDkzLjcgMCAwIDAgODg5LjggLTIyNi43Wk05NDIuNiAtNjguN0E2OC41IDY4LjUgMCAwIDEgOTcyLjAgLTk2LjBBMjQuOCAyNC44IDAgMCAwIDk3OC40IC03My4xQTc3Ny4xIDc3Ny4xIDAgMCAwIDk0Mi42IC02OC43Wk05NzcuNCAtMTE2LjlBMjMuNyAyMy43IDAgMCAwIDk3Mi4wIC05Ni4wQTQ1LjIgNDUuMiAwIDAgMSA5NDguNiAtMTIzLjBBOTMuNyA5My43IDAgMCAwIDk3Ny40IC0xMTYuOVpNOTg1LjUgLTMyLjNBNjguNSA2OC41IDAgMCAwIDk2MS44IC0yMS40QTM4LjkgMzguOSAwIDAgMSA5NzYuOCAtNTAuMkEyMi4yIDIyLjIgMCAwIDAgOTg1LjUgLTMyLjNaTTk0Mi42IC02OC43QTc3Ny4xIDc3Ny4xIDAgMCAxIDk3OC40IC03My4xQTIzLjggMjMuOCAwIDAgMCA5NzYuOCAtNTAuMkE3Ny4wIDc3LjAgMCAwIDEgOTQyLjYgLTY4LjdaTTk2MS44IDIxLjRBNDQuNyA0NC43IDAgMCAxIDk2MS44IC0yMS40QTQxLjcgNDEuNyAwIDAgMCA5ODIuMSAtMC4wQTQxLjcgNDEuNyAwIDAgMCA5NjEuOCAyMS40Wk05NDguNiAtMTIzLjBBNDYuMSA0Ni4xIDAgMCAxIDk2Ni4xIC0xNTMuMEEyMi41IDIyLjUgMCAwIDAgOTc1LjQgLTEzNC40QTExMy40IDExMy40IDAgMCAwIDk0OC42IC0xMjMuMFpNOTQyLjYgNjguN0E3Ny4wIDc3LjAgMCAwIDEgOTc2LjggNTAuMkEyMy44IDIzLjggMCAwIDAgOTc4LjQgNzMuMUE3NzcuMSA3NzcuMSAwIDAgMSA5NDIuNiA2OC43Wk05ODUuNSAzMi4zQTIyLjIgMjIuMiAwIDAgMCA5NzYuOCA1MC4yQTM4LjkgMzguOSAwIDAgMSA5NjEuOCAyMS40QTY4LjUgNjguNSAwIDAgMCA5ODUuNSAzMi4zWk05NDIuNiA2OC43QTc3Ny4xIDc3Ny4xIDAgMCAwIDk3OC40IDczLjFBMjQuOCAyNC44IDAgMCAwIDk3Mi4wIDk2LjBBNjguNSA2OC41IDAgMCAxIDk0Mi42IDY4LjdaIi8+PHBhdGggZmlsbD0iIzQ2YTliZCIgZD0iTTcxOC4xIDAuMEE3NzcuMSA3NzcuMSAwIDAgMSA0NDcuOCAtMjE1LjZBOTY5LjAgOTY5LjAgMCAwIDAgNDQ3LjggMjE1LjZBNzc3LjEgNzc3LjEgMCAwIDEgNzE4LjEgMC4wWk03MTguMSAtMC4wQTQzMS4zIDQzMS4zIDAgMCAxIDg2OC4yIC0xMTkuN0EyMzkuMyAyMzkuMyAwIDAgMSA3NTEuNSAtMjQyLjNBMzQ1LjggMzQ1LjggMCAwIDAgNzE4LjEgLTAuMFpNODg5LjggMjI2LjdBNDMxLjMgNDMxLjMgMCAwIDAgNzUxLjUgMjQyLjNBMjM5LjMgMjM5LjMgMCAwIDEgODY4LjIgMTE5LjdBMTMyLjggMTMyLjggMCAwIDAgODg5LjggMjI2LjdaTTg2OC4yIC0zMTEuNkExMTMuNCAxMTMuNCAwIDAgMSA4MDYuOCAtMzg4LjVBMTQxLjQgMTQxLjQgMCAwIDAgODc5LjkgLTM3NS4wQTgxLjQgODEuNCAwIDAgMCA4NjguMiAtMzExLjZaTTg4OS44IC0yMjYuN0E5Ni4wIDk2LjAgMCAwIDEgODY4LjIgLTMxMS42QTg1LjQgODUuNCAwIDAgMCA5MjAuMSAtMjgwLjdBOTMuNyA5My43IDAgMCAwIDg4OS44IC0yMjYuN1pNOTQ4LjYgMTIzLjBBNTQuOSA1NC45IDAgMCAwIDkzNS4wIDE3Mi45QTE5MS45IDE5MS45IDAgMCAxIDg2OC4yIDExOS43QTk2OS4wIDk2OS4wIDAgMCAxIDk0OC42IDEyMy4wWk05NDIuNiA2OC43QTExMy40IDExMy40IDAgMCAxIDg5NS41IC0wLjBBMjU0LjkgMjU0LjkgMCAwIDAgOTYxLjggMjEuNEE1Ny4yIDU3LjIgMCAwIDAgOTQyLjYgNjguN1pNOTQyLjYgNjguN0E1OS4xIDU5LjEgMCAwIDAgOTQ4LjYgMTIzLjBBOTY5LjAgOTY5LjAgMCAwIDAgODY4LjIgMTE5LjdBMTUzLjkgMTUzLjkgMCAwIDEgOTQyLjYgNjguN1pNOTY3LjQgLTE3NC44QTIzLjAgMjMuMCAwIDAgMCA5NjYuMSAtMTUzLjBBNTcuMiA1Ny4yIDAgMCAxIDkzNS4wIC0xNzIuOUEyNzcuMyAyNzcuMyAwIDAgMCA5NjcuNCAtMTc0LjhaTTk1Ny40IC0yMzUuNUEzNC45IDM0LjkgMCAwIDAgOTQ0LjcgLTIxNS42QTM0LjkgMzQuOSAwIDAgMSA5MzkuMCAtMjQ4LjdBMzAuNSAzMC41IDAgMCAwIDk1Ny40IC0yMzUuNVpNOTYxLjggLTE5NC4zQTMxLjUgMzEuNSAwIDAgMSA5NDQuNyAtMjE1LjZBNTAuNSA1MC41IDAgMCAwIDk2NS43IC0yMTAuNkExOS4wIDE5LjAgMCAwIDAgOTYxLjggLTE5NC4zWk05NjEuOCAtMTk0LjNBMjAuOCAyMC44IDAgMCAwIDk2Ny40IC0xNzQuOEEyNzcuMyAyNzcuMyAwIDAgMSA5MzUuMCAtMTcyLjlBNzcuMCA3Ny4wIDAgMCAxIDk2MS44IC0xOTQuM1pNOTE5LjQgLTMxNy4xQTI4LjAgMjguMCAwIDAgMCA5MzcuMSAtMzAyLjFBNTAuNSA1MC41IDAgMCAwIDkyMC4xIC0yODAuN0EzOS42IDM5LjYgMCAwIDEgOTE5LjQgLTMxNy4xWk05NDYuMSAtMjcxLjZBMjkuMyAyOS4zIDAgMCAwIDkzOS4wIC0yNDguN0E0MC4wIDQwLjAgMCAwIDEgOTIwLjEgLTI4MC43QTQ4LjcgNDguNyAwIDAgMCA5NDYuMSAtMjcxLjZaTTk0Ni4xIDI3MS42QTQ4LjcgNDguNyAwIDAgMCA5MjAuMSAyODAuN0E0MC4wIDQwLjAgMCAwIDEgOTM5LjAgMjQ4LjdBMjkuMyAyOS4zIDAgMCAwIDk0Ni4xIDI3MS42Wk05NjEuOCAxOTQuM0E3Ny4wIDc3LjAgMCAwIDEgOTM1LjAgMTcyLjlBMjc3LjMgMjc3LjMgMCAwIDEgOTY3LjQgMTc0LjhBMjAuOCAyMC44IDAgMCAwIDk2MS44IDE5NC4zWk05NjEuOCAxOTQuM0ExOS4wIDE5LjAgMCAwIDAgOTY1LjcgMjEwLjZBNTAuNSA1MC41IDAgMCAwIDk0NC43IDIxNS42QTMxLjUgMzEuNSAwIDAgMSA5NjEuOCAxOTQuM1pNOTU3LjQgMjM1LjVBMzAuNSAzMC41IDAgMCAwIDkzOS4wIDI0OC43QTM0LjkgMzQuOSAwIDAgMSA5NDQuNyAyMTUuNkEzNC45IDM0LjkgMCAwIDAgOTU3LjQgMjM1LjVaTTk2Ny40IDE3NC44QTI3Ny4zIDI3Ny4zIDAgMCAwIDkzNS4wIDE3Mi45QTU3LjIgNTcuMiAwIDAgMSA5NjYuMSAxNTMuMEEyMy4wIDIzLjAgMCAwIDAgOTY3LjQgMTc0LjhaTTk0OC42IDEyMy4wQTExMy40IDExMy40IDAgMCAwIDk3NS40IDEzNC40QTIyLjUgMjIuNSAwIDAgMCA5NjYuMSAxNTMuMEE0Ni4xIDQ2LjEgMCAwIDEgOTQ4LjYgMTIzLjBaTTk3Ny40IDExNi45QTkzLjcgOTMuNyAwIDAgMCA5NDguNiAxMjMuMEE0NS4yIDQ1LjIgMCAwIDEgOTcyLjAgOTYuMEEyMy43IDIzLjcgMCAwIDAgOTc3LjQgMTE2LjlaTTk4Ni40IC04Ni41QTI4LjAgMjguMCAwIDAgMSA5NzIuMCAtOTYuMEEyNC44IDI0LjggMCAwIDAgOTc4LjQgLTczLjFBMTkuNCAxOS40IDAgMCAxIDk4Ni40IC04Ni41Wk05NzcuNCAtMTE2LjlBMjMuNyAyMy43IDAgMCAwIDk3Mi4wIC05Ni4wQTMyLjggMzIuOCAwIDAgMSA5ODUuMiAtMTA1LjlBMTUuOCAxNS44IDAgMCAxIDk3Ny40IC0xMTYuOVpNOTc3LjQgLTExNi45QTE4LjAgMTguMCAwIDAgMSA5NzUuNCAtMTM0LjRBMTEzLjQgMTEzLjQgMCAwIDAgOTQ4LjYgLTEyMy4wQTkzLjcgOTMuNyAwIDAgMCA5NzcuNCAtMTE2LjlaTTk4OC41IC02MS43QTE5LjYgMTkuNiAwIDAgMSA5NzguNCAtNzMuMUEyMy44IDIzLjggMCAwIDAgOTc2LjggLTUwLjJBMjUuNCAyNS40IDAgMCAxIDk4OC41IC02MS43Wk05ODAuNCAtMTQ2LjZBMjkuNiAyOS42IDAgMCAxIDk2Ni4xIC0xNTMuMEEyMi41IDIyLjUgMCAwIDAgOTc1LjQgLTEzNC40QTE1LjUgMTUuNSAwIDAgMSA5ODAuNCAtMTQ2LjZaTTk2Ny40IC0xNzQuOEEyMy4wIDIzLjAgMCAwIDAgOTY2LjEgLTE1My4wQTI3LjIgMjcuMiAwIDAgMSA5NzcuMSAtMTY0LjZBMTcuMyAxNy4zIDAgMCAxIDk2Ny40IC0xNzQuOFpNOTU3LjQgLTIzNS41QTM0LjkgMzQuOSAwIDAgMCA5NDQuNyAtMjE1LjZBMTQxLjQgMTQxLjQgMCAwIDEgOTYzLjkgLTIyMy4yQTE0LjYgMTQuNiAwIDAgMSA5NTcuNCAtMjM1LjVaTTk1Ny40IC0yMzUuNUExNC40IDE0LjQgMCAwIDEgOTU4LjIgLTI0OS4wQTgxLjQgODEuNCAwIDAgMSA5MzkuMCAtMjQ4LjdBMzAuNSAzMC41IDAgMCAwIDk1Ny40IC0yMzUuNVpNOTYzLjkgLTIyMy4yQTE0MS40IDE0MS40IDAgMCAwIDk0NC43IC0yMTUuNkE1MC41IDUwLjUgMCAwIDAgOTY1LjcgLTIxMC42QTEyLjkgMTIuOSAwIDAgMSA5NjMuOSAtMjIzLjJaTTk2MS44IC0xOTQuM0EyOS42IDI5LjYgMCAwIDEgOTcyLjAgLTIwMi41QTExLjcgMTEuNyAwIDAgMSA5NjUuNyAtMjEwLjZBMTkuMCAxOS4wIDAgMCAwIDk2MS44IC0xOTQuM1pNOTYxLjggLTE5NC4zQTIwLjggMjAuOCAwIDAgMCA5NjcuNCAtMTc0LjhBMTcuOCAxNy44IDAgMCAxIDk3My45IC0xODYuN0EyMS40IDIxLjQgMCAwIDEgOTYxLjggLTE5NC4zWk05MTkuNCAtMzE3LjFBMjguMCAyOC4wIDAgMCAwIDkzNy4xIC0zMDIuMUExNS41IDE1LjUgMCAwIDEgOTM4LjIgLTMxNi4yQTUyLjAgNTIuMCAwIDAgMSA5MTkuNCAtMzE3LjFaTTk0NC4yIC0yODcuN0ExNi42IDE2LjYgMCAwIDEgOTM3LjEgLTMwMi4xQTUwLjUgNTAuNSAwIDAgMCA5MjAuMSAtMjgwLjdBMTc0Ni4xIDE3NDYuMSAwIDAgMCA5NDQuMiAtMjg3LjdaTTk0Ni4xIC0yNzEuNkEyOS4zIDI5LjMgMCAwIDAgOTM5LjAgLTI0OC43QTU3LjIgNTcuMiAwIDAgMSA5NTQuOSAtMjYwLjFBMTUuOSAxNS45IDAgMCAxIDk0Ni4xIC0yNzEuNlpNOTQ2LjEgLTI3MS42QTE2LjggMTYuOCAwIDAgMSA5NDQuMiAtMjg3LjdBMTc0Ni4xIDE3NDYuMSAwIDAgMSA5MjAuMSAtMjgwLjdBNDguNyA0OC43IDAgMCAwIDk0Ni4xIC0yNzEuNlpNODk5LjQgLTQyNi44QTQ0LjcgNDQuNyAwIDAgMCA4OTIuNSAtNDIxLjZBMTQuMCAxNC4wIDAgMCAxIDg5NS41IC00MzEuM0E2LjIgNi4yIDAgMCAwIDg5OS40IC00MjYuOFpNODk1LjUgNDMxLjNBMTQuMCAxNC4wIDAgMCAxIDg5Mi41IDQyMS42QTQ0LjcgNDQuNyAwIDAgMCA4OTkuNCA0MjYuOEE2LjIgNi4yIDAgMCAwIDg5NS41IDQzMS4zWiIvPjxwYXRoIGZpbGw9IiMxNzhhYTIiIGQ9Ik03MTguMSAwLjBBMzQ1LjggMzQ1LjggMCAwIDAgNzUxLjUgMjQyLjNBMjM5LjMgMjM5LjMgMCAwIDEgODY4LjIgMTE5LjdBNDMxLjMgNDMxLjMgMCAwIDEgNzE4LjEgMC4wWk05NDIuNiAtNjguN0ExNTMuOSAxNTMuOSAwIDAgMSA4NjguMiAtMTE5LjdBOTY5LjAgOTY5LjAgMCAwIDAgOTQ4LjYgLTEyMy4wQTU5LjEgNTkuMSAwIDAgMCA5NDIuNiAtNjguN1pNOTQyLjYgLTY4LjdBNTcuMiA1Ny4yIDAgMCAwIDk2MS44IC0yMS40QTI1NC45IDI1NC45IDAgMCAwIDg5NS41IDAuMEExMTMuNCAxMTMuNCAwIDAgMSA5NDIuNiAtNjguN1pNOTQ4LjYgLTEyMy4wQTk2OS4wIDk2OS4wIDAgMCAxIDg2OC4yIC0xMTkuN0ExOTEuOSAxOTEuOSAwIDAgMSA5MzUuMCAtMTcyLjlBNTQuOSA1NC45IDAgMCAwIDk0OC42IC0xMjMuMFpNODg5LjggLTIyNi43QTE0MS40IDE0MS40IDAgMCAwIDk0NC43IC0yMTUuNkE1MC41IDUwLjUgMCAwIDAgOTM1LjAgLTE3Mi45QTg1LjQgODUuNCAwIDAgMSA4ODkuOCAtMjI2LjdaTTg2OC4yIC00MTguMUEzOC4wIDM4LjAgMCAwIDAgODk0LjIgLTQwNC4wQTUyLjAgNTIuMCAwIDAgMCA4NzkuOSAtMzc1LjBBNDcuNCA0Ny40IDAgMCAxIDg2OC4yIC00MTguMVpNODY4LjIgLTMxMS42QTE1My45IDE1My45IDAgMCAxIDkwNy41IC0zNDYuNUEzMi44IDMyLjggMCAwIDAgOTE5LjQgLTMxNy4xQTIzOS4zIDIzOS4zIDAgMCAxIDg2OC4yIC0zMTEuNlpNOTEwLjMgLTM3MS4yQTI5LjEgMjkuMSAwIDAgMCA5MDcuNSAtMzQ2LjVBNDQuNyA0NC43IDAgMCAxIDg3OS45IC0zNzUuMEE2NC4wIDY0LjAgMCAwIDAgOTEwLjMgLTM3MS4yWk05MTkuNCAzMTcuMUEzOS42IDM5LjYgMCAwIDEgOTIwLjEgMjgwLjdBNTAuNSA1MC41IDAgMCAwIDkzNy4xIDMwMi4xQTI4LjAgMjguMCAwIDAgMCA5MTkuNCAzMTcuMVpNOTE5LjQgMzE3LjFBMzIuOCAzMi44IDAgMCAwIDkwNy41IDM0Ni41QTE1My45IDE1My45IDAgMCAxIDg2OC4yIDMxMS42QTIzOS4zIDIzOS4zIDAgMCAxIDkxOS40IDMxNy4xWk05MTAuMyAzNzEuMkE2NC4wIDY0LjAgMCAwIDAgODc5LjkgMzc1LjBBNDQuNyA0NC43IDAgMCAxIDkwNy41IDM0Ni41QTI5LjEgMjkuMSAwIDAgMCA5MTAuMyAzNzEuMlpNODY4LjIgNDE4LjFBNDcuNCA0Ny40IDAgMCAxIDg3OS45IDM3NS4wQTUyLjAgNTIuMCAwIDAgMCA4OTQuMiA0MDQuMEEzOC4wIDM4LjAgMCAwIDAgODY4LjIgNDE4LjFaTTg2OC4yIC00MTguMUEzOC4wIDM4LjAgMCAwIDAgODk0LjIgLTQwNC4wQTE5LjIgMTkuMiAwIDAgMSA4OTIuNSAtNDIxLjZBODUuNCA4NS40IDAgMCAxIDg2OC4yIC00MTguMVpNOTA1LjMgLTM4OC41QTE5LjkgMTkuOSAwIDAgMSA4OTQuMiAtNDA0LjBBNTIuMCA1Mi4wIDAgMCAwIDg3OS45IC0zNzUuMEEzNDUuOCAzNDUuOCAwIDAgMSA5MDUuMyAtMzg4LjVaTTkyNy40IC0zMzcuMUEzMS43IDMxLjcgMCAwIDEgOTA3LjUgLTM0Ni41QTMyLjggMzIuOCAwIDAgMCA5MTkuNCAtMzE3LjFBMjkuNiAyOS42IDAgMCAxIDkyNy40IC0zMzcuMVpNOTEwLjMgLTM3MS4yQTI5LjEgMjkuMSAwIDAgMCA5MDcuNSAtMzQ2LjVBNDguNyA0OC43IDAgMCAxIDkyMS4zIC0zNjAuN0ExNy4xIDE3LjEgMCAwIDEgOTEwLjMgLTM3MS4yWk05MTAuMyAtMzcxLjJBMTguNiAxOC42IDAgMCAxIDkwNS4zIC0zODguNUEzNDUuOCAzNDUuOCAwIDAgMCA4NzkuOSAtMzc1LjBBNjQuMCA2NC4wIDAgMCAwIDkxMC4zIC0zNzEuMlpNOTg1LjUgLTMyLjNBNjguNSA2OC41IDAgMCAwIDk2MS44IC0yMS40QTEzMi44IDEzMi44IDAgMCAwIDk4Ni43IC0xNi45QTE1LjggMTUuOCAwIDAgMSA5ODUuNSAtMzIuM1pNOTg1LjUgLTMyLjNBMTQuMSAxNC4xIDAgMCAxIDk5MC43IC00My41QTMyLjggMzIuOCAwIDAgMSA5NzYuOCAtNTAuMkEyMi4yIDIyLjIgMCAwIDAgOTg1LjUgLTMyLjNaTTk4Ni43IC0xNi45QTEzMi44IDEzMi44IDAgMCAxIDk2MS44IC0yMS40QTQxLjcgNDEuNyAwIDAgMCA5ODIuMSAtMC4wQTE4LjYgMTguNiAwIDAgMSA5ODYuNyAtMTYuOVpNOTYxLjggMjEuNEExMzIuOCAxMzIuOCAwIDAgMSA5ODYuNyAxNi45QTE4LjYgMTguNiAwIDAgMSA5ODIuMSAwLjBBNDEuNyA0MS43IDAgMCAwIDk2MS44IDIxLjRaTTk4OC41IDYxLjdBMjUuNCAyNS40IDAgMCAxIDk3Ni44IDUwLjJBMjMuOCAyMy44IDAgMCAwIDk3OC40IDczLjFBMTkuNiAxOS42IDAgMCAxIDk4OC41IDYxLjdaTTk4NS41IDMyLjNBMjIuMiAyMi4yIDAgMCAwIDk3Ni44IDUwLjJBMzIuOCAzMi44IDAgMCAxIDk5MC43IDQzLjVBMTQuMSAxNC4xIDAgMCAxIDk4NS41IDMyLjNaTTk4NS41IDMyLjNBMTUuOCAxNS44IDAgMCAxIDk4Ni43IDE2LjlBMTMyLjggMTMyLjggMCAwIDAgOTYxLjggMjEuNEE2OC41IDY4LjUgMCAwIDAgOTg1LjUgMzIuM1pNOTc3LjQgMTE2LjlBMTUuOCAxNS44IDAgMCAxIDk4NS4yIDEwNS45QTMyLjggMzIuOCAwIDAgMSA5NzIuMCA5Ni4wQTIzLjcgMjMuNyAwIDAgMCA5NzcuNCAxMTYuOVpNOTg2LjQgODYuNUExOS40IDE5LjQgMCAwIDEgOTc4LjQgNzMuMUEyNC44IDI0LjggMCAwIDAgOTcyLjAgOTYuMEEyOC4wIDI4LjAgMCAwIDEgOTg2LjQgODYuNVpNOTEwLjMgMzcxLjJBNjQuMCA2NC4wIDAgMCAwIDg3OS45IDM3NS4wQTM0NS44IDM0NS44IDAgMCAwIDkwNS4zIDM4OC41QTE4LjYgMTguNiAwIDAgMSA5MTAuMyAzNzEuMlpNOTA1LjMgMzg4LjVBMzQ1LjggMzQ1LjggMCAwIDEgODc5LjkgMzc1LjBBNTIuMCA1Mi4wIDAgMCAwIDg5NC4yIDQwNC4wQTE5LjkgMTkuOSAwIDAgMSA5MDUuMyAzODguNVpNODY4LjIgNDE4LjFBODUuNCA4NS40IDAgMCAxIDg5Mi41IDQyMS42QTE5LjIgMTkuMiAwIDAgMSA4OTQuMiA0MDQuMEEzOC4wIDM4LjAgMCAwIDAgODY4LjIgNDE4LjFaTTg4Ni4xIC00MzQuOUExNS4wIDE1LjAgMCAwIDAgODkyLjUgLTQyMS42QTg1LjQgODUuNCAwIDAgMSA4NjguMiAtNDE4LjFBODUuNCA4NS40IDAgMCAxIDg4Ni4xIC00MzQuOVpNOTAxLjYgLTQxNS4yQTI1LjkgMjUuOSAwIDAgMCA4OTQuMiAtNDA0LjBBMTkuMiAxOS4yIDAgMCAxIDg5Mi41IC00MjEuNkExMy4xIDEzLjEgMCAwIDAgOTAxLjYgLTQxNS4yWk05MDUuMyAtMzg4LjVBMTkuOSAxOS45IDAgMCAxIDg5NC4yIC00MDQuMEEyMy4wIDIzLjAgMCAwIDAgOTA3LjYgLTQwMC43QTE1LjIgMTUuMiAwIDAgMCA5MDUuMyAtMzg4LjVaTTkyNy40IC0zMzcuMUEzMS43IDMxLjcgMCAwIDEgOTA3LjUgLTM0Ni41QTExMy40IDExMy40IDAgMCAwIDkyNi4yIC0zNTAuMUExMy43IDEzLjcgMCAwIDAgOTI3LjQgLTMzNy4xWk05MjcuNCAtMzM3LjFBMTMuNiAxMy42IDAgMCAwIDkzNS4wIC0zMjYuOEE4NS40IDg1LjQgMCAwIDAgOTE5LjQgLTMxNy4xQTI5LjYgMjkuNiAwIDAgMSA5MjcuNCAtMzM3LjFaTTkyNi4yIC0zNTAuMUExMTMuNCAxMTMuNCAwIDAgMSA5MDcuNSAtMzQ2LjVBNDguNyA0OC43IDAgMCAxIDkyMS4zIC0zNjAuN0ExMS45IDExLjkgMCAwIDAgOTI2LjIgLTM1MC4xWk05MTAuMyAtMzcxLjJBMjUuOSAyNS45IDAgMCAwIDkyMi4xIC0zNzAuMEExMC43IDEwLjcgMCAwIDAgOTIxLjMgLTM2MC43QTE3LjEgMTcuMSAwIDAgMSA5MTAuMyAtMzcxLjJaTTkxMC4zIC0zNzEuMkExOC42IDE4LjYgMCAwIDEgOTA1LjMgLTM4OC41QTE1LjUgMTUuNSAwIDAgMCA5MTUuOCAtMzgyLjhBMTkuNCAxOS40IDAgMCAwIDkxMC4zIC0zNzEuMlpNOTU3LjQgLTIzNS41QTE3LjYgMTcuNiAwIDAgMCA5NjYuOSAtMjMxLjZBMTAuOCAxMC44IDAgMCAwIDk2My45IC0yMjMuMkExNC42IDE0LjYgMCAwIDEgOTU3LjQgLTIzNS41Wk05NTcuNCAtMjM1LjVBMTQuNCAxNC40IDAgMCAxIDk1OC4yIC0yNDkuMEExMC4xIDEwLjEgMCAwIDAgOTY0LjMgLTI0My4wQTE4LjYgMTguNiAwIDAgMCA5NTcuNCAtMjM1LjVaTTk1NC45IC0yNjAuMUExMS44IDExLjggMCAwIDAgOTU4LjIgLTI0OS4wQTgxLjQgODEuNCAwIDAgMSA5MzkuMCAtMjQ4LjdBNTcuMiA1Ny4yIDAgMCAxIDk1NC45IC0yNjAuMVpNOTQ0LjUgLTMxMC4xQTIyLjUgMjIuNSAwIDAgMCA5MzcuMSAtMzAyLjFBMTUuNSAxNS41IDAgMCAxIDkzOC4yIC0zMTYuMkExMC4xIDEwLjEgMCAwIDAgOTQ0LjUgLTMxMC4xWk05MTkuNCAtMzE3LjFBODUuNCA4NS40IDAgMCAxIDkzNS4wIC0zMjYuOEExMS4zIDExLjMgMCAwIDAgOTM4LjIgLTMxNi4yQTUyLjAgNTIuMCAwIDAgMSA5MTkuNCAtMzE3LjFaTTk0NC4yIC0yODcuN0ExNi42IDE2LjYgMCAwIDEgOTM3LjEgLTMwMi4xQTE4LjAgMTguMCAwIDAgMCA5NDcuNyAtMjk3LjZBMTMuNCAxMy40IDAgMCAwIDk0NC4yIC0yODcuN1pNOTQ2LjEgLTI3MS42QTIyLjUgMjIuNSAwIDAgMCA5NTYuOSAtMjY4LjlBMTAuNCAxMC40IDAgMCAwIDk1NC45IC0yNjAuMUExNS45IDE1LjkgMCAwIDEgOTQ2LjEgLTI3MS42Wk05NDYuMSAtMjcxLjZBMTYuOCAxNi44IDAgMCAxIDk0NC4yIC0yODcuN0ExMy4zIDEzLjMgMCAwIDAgOTUyLjcgLTI4MS4zQTE4LjYgMTguNiAwIDAgMCA5NDYuMSAtMjcxLjZaTTkxMC4zIDM3MS4yQTE5LjQgMTkuNCAwIDAgMCA5MTUuOCAzODIuOEExNS41IDE1LjUgMCAwIDAgOTA1LjMgMzg4LjVBMTguNiAxOC42IDAgMCAxIDkxMC4zIDM3MS4yWk05MDUuMyAzODguNUExNS4yIDE1LjIgMCAwIDAgOTA3LjYgNDAwLjdBMjMuMCAyMy4wIDAgMCAwIDg5NC4yIDQwNC4wQTE5LjkgMTkuOSAwIDAgMSA5MDUuMyAzODguNVpNOTAxLjYgNDE1LjJBMTMuMSAxMy4xIDAgMCAwIDg5Mi41IDQyMS42QTE5LjIgMTkuMiAwIDAgMSA4OTQuMiA0MDQuMEEyNS45IDI1LjkgMCAwIDAgOTAxLjYgNDE1LjJaTTg4Ni4xIC00MzQuOUExNS4wIDE1LjAgMCAwIDAgODkyLjUgLTQyMS42QTE0LjAgMTQuMCAwIDAgMSA4OTUuNSAtNDMxLjNBMTQuMCAxNC4wIDAgMCAxIDg4Ni4xIC00MzQuOVpNOTAxLjYgLTQxNS4yQTI1LjkgMjUuOSAwIDAgMCA4OTQuMiAtNDA0LjBBMjU0LjkgMjU0LjkgMCAwIDAgOTA1LjggLTQwOC41QTguMCA4LjAgMCAwIDEgOTAxLjYgLTQxNS4yWk05MDEuNiAtNDE1LjJBNy41IDcuNSAwIDAgMSA5MDEuNCAtNDIxLjlBMjMuMCAyMy4wIDAgMCAxIDg5Mi41IC00MjEuNkExMy4xIDEzLjEgMCAwIDAgOTAxLjYgLTQxNS4yWk05MDUuOCAtNDA4LjVBMjU0LjkgMjU0LjkgMCAwIDEgODk0LjIgLTQwNC4wQTIzLjAgMjMuMCAwIDAgMCA5MDcuNiAtNDAwLjdBOC4zIDguMyAwIDAgMSA5MDUuOCAtNDA4LjVaTTkwNS4zIC0zODguNUEzMS43IDMxLjcgMCAwIDEgOTEyLjggLTM5NS40QTguMCA4LjAgMCAwIDEgOTA3LjYgLTQwMC43QTE1LjIgMTUuMiAwIDAgMCA5MDUuMyAtMzg4LjVaTTkxNS4yIC0zODkuOUEzOC4wIDM4LjAgMCAwIDEgOTA1LjMgLTM4OC41QTE1LjUgMTUuNSAwIDAgMCA5MTUuOCAtMzgyLjhBNy42IDcuNiAwIDAgMSA5MTUuMiAtMzg5LjlaTTk0Ni4xIDI3MS42QTE4LjYgMTguNiAwIDAgMCA5NTIuNyAyODEuM0E3LjAgNy4wIDAgMCAxIDk1NS44IDI3NS4zQTEzMi44IDEzMi44IDAgMCAxIDk0Ni4xIDI3MS42Wk05NTMuMCAyODcuNkE2LjggNi44IDAgMCAxIDk1Mi43IDI4MS4zQTEzLjMgMTMuMyAwIDAgMCA5NDQuMiAyODcuN0EyOS42IDI5LjYgMCAwIDEgOTUzLjAgMjg3LjZaTTk1OC4yIDI0OS4wQTExLjggMTEuOCAwIDAgMCA5NTQuOSAyNjAuMUExMS4zIDExLjMgMCAwIDEgOTYxLjggMjU2LjBBMTAuNyAxMC43IDAgMCAxIDk1OC4yIDI0OS4wWk05NDQuMiAyODcuN0ExMy40IDEzLjQgMCAwIDAgOTQ3LjcgMjk3LjZBNi43IDYuNyAwIDAgMSA5NTEuNSAyOTIuNkEzMC41IDMwLjUgMCAwIDEgOTQ0LjIgMjg3LjdaTTk0Ny4xIDMwNC4zQTYuOSA2LjkgMCAwIDEgOTQ3LjcgMjk3LjZBMTguMCAxOC4wIDAgMCAwIDkzNy4xIDMwMi4xQTExMy40IDExMy40IDAgMCAxIDk0Ny4xIDMwNC4zWk05NDEuNSAzMjMuMUExMS4wIDExLjAgMCAwIDEgOTM4LjIgMzE2LjJBMTEuMyAxMS4zIDAgMCAwIDkzNS4wIDMyNi44QTEwLjIgMTAuMiAwIDAgMSA5NDEuNSAzMjMuMVpNOTI2LjIgMzUwLjFBMTAuMCAxMC4wIDAgMCAxIDkzMi44IDM0NS4xQTE2LjggMTYuOCAwIDAgMSA5MjcuNCAzMzcuMUExMy43IDEzLjcgMCAwIDAgOTI2LjIgMzUwLjFaTTkzNi43IDMzNC44QTkuNyA5LjcgMCAwIDEgOTM1LjAgMzI2LjhBMTMuNiAxMy42IDAgMCAwIDkyNy40IDMzNy4xQTE3LjIgMTcuMiAwIDAgMSA5MzYuNyAzMzQuOFpNOTEwLjMgMzcxLjJBMTkuNCAxOS40IDAgMCAwIDkxNS44IDM4Mi44QTcuOCA3LjggMCAwIDEgOTIwLjEgMzc2LjdBOTYuMCA5Ni4wIDAgMCAxIDkxMC4zIDM3MS4yWk05MTUuMiAzODkuOUE3LjYgNy42IDAgMCAxIDkxNS44IDM4Mi44QTE1LjUgMTUuNSAwIDAgMCA5MDUuMyAzODguNUEzOC4wIDM4LjAgMCAwIDEgOTE1LjIgMzg5LjlaTTkyNi4yIDM1MC4xQTExLjkgMTEuOSAwIDAgMCA5MjEuMyAzNjAuN0ExMS45IDExLjkgMCAwIDEgOTI4LjggMzU3LjVBMTAuNCAxMC40IDAgMCAxIDkyNi4yIDM1MC4xWk05MDUuMyAzODguNUExNS4yIDE1LjIgMCAwIDAgOTA3LjYgNDAwLjdBOC4wIDguMCAwIDAgMSA5MTIuOCAzOTUuNEEzMS43IDMxLjcgMCAwIDEgOTA1LjMgMzg4LjVaTTkwNS44IDQwOC41QTguMyA4LjMgMCAwIDEgOTA3LjYgNDAwLjdBMjMuMCAyMy4wIDAgMCAwIDg5NC4yIDQwNC4wQTI1NC45IDI1NC45IDAgMCAxIDkwNS44IDQwOC41Wk05MDEuNiA0MTUuMkExMy4xIDEzLjEgMCAwIDAgODkyLjUgNDIxLjZBMjMuMCAyMy4wIDAgMCAxIDkwMS40IDQyMS45QTcuNSA3LjUgMCAwIDEgOTAxLjYgNDE1LjJaTTkwMS42IDQxNS4yQTguMCA4LjAgMCAwIDEgOTA1LjggNDA4LjVBMjU0LjkgMjU0LjkgMCAwIDAgODk0LjIgNDA0LjBBMjUuOSAyNS45IDAgMCAwIDkwMS42IDQxNS4yWiIvPjxwYXRoIGZpbGw9IiMwYzZiOGEiIGQ9Ik02NTguMCAtNDM2LjVBMTc0Ni4xIDE3NDYuMSAwIDAgMCA0NDcuOCAtMjE1LjZBMTc0Ni4xIDE3NDYuMSAwIDAgMCA3NTEuNSAtMjQyLjNBMjc3LjMgMjc3LjMgMCAwIDEgNjU4LjAgLTQzNi41Wk05NDYuMSAyNzEuNkE0OC43IDQ4LjcgMCAwIDAgOTIwLjEgMjgwLjdBMTc0Ni4xIDE3NDYuMSAwIDAgMSA5NDQuMiAyODcuN0ExNi44IDE2LjggMCAwIDEgOTQ2LjEgMjcxLjZaTTk0Ni4xIDI3MS42QTE1LjkgMTUuOSAwIDAgMSA5NTQuOSAyNjAuMUE1Ny4yIDU3LjIgMCAwIDEgOTM5LjAgMjQ4LjdBMjkuMyAyOS4zIDAgMCAwIDk0Ni4xIDI3MS42Wk05NDQuMiAyODcuN0ExNzQ2LjEgMTc0Ni4xIDAgMCAwIDkyMC4xIDI4MC43QTUwLjUgNTAuNSAwIDAgMCA5MzcuMSAzMDIuMUExNi42IDE2LjYgMCAwIDEgOTQ0LjIgMjg3LjdaTTkxOS40IDMxNy4xQTUyLjAgNTIuMCAwIDAgMSA5MzguMiAzMTYuMkExNS41IDE1LjUgMCAwIDEgOTM3LjEgMzAyLjFBMjguMCAyOC4wIDAgMCAwIDkxOS40IDMxNy4xWk05MTkuNCAzMTcuMUEzMi44IDMyLjggMCAwIDAgOTA3LjUgMzQ2LjVBMzEuNyAzMS43IDAgMCAxIDkyNy40IDMzNy4xQTI5LjYgMjkuNiAwIDAgMSA5MTkuNCAzMTcuMVpNOTYxLjggMTk0LjNBMjEuNCAyMS40IDAgMCAxIDk3My45IDE4Ni43QTE3LjggMTcuOCAwIDAgMSA5NjcuNCAxNzQuOEEyMC44IDIwLjggMCAwIDAgOTYxLjggMTk0LjNaTTk2MS44IDE5NC4zQTE5LjAgMTkuMCAwIDAgMCA5NjUuNyAyMTAuNkExMS43IDExLjcgMCAwIDEgOTcyLjAgMjAyLjVBMjkuNiAyOS42IDAgMCAxIDk2MS44IDE5NC4zWk05NjMuOSAyMjMuMkExMi45IDEyLjkgMCAwIDEgOTY1LjcgMjEwLjZBNTAuNSA1MC41IDAgMCAwIDk0NC43IDIxNS42QTE0MS40IDE0MS40IDAgMCAwIDk2My45IDIyMy4yWk05NTcuNCAyMzUuNUEzMC41IDMwLjUgMCAwIDAgOTM5LjAgMjQ4LjdBODEuNCA4MS40IDAgMCAxIDk1OC4yIDI0OS4wQTE0LjQgMTQuNCAwIDAgMSA5NTcuNCAyMzUuNVpNOTU3LjQgMjM1LjVBMTQuNiAxNC42IDAgMCAxIDk2My45IDIyMy4yQTE0MS40IDE0MS40IDAgMCAxIDk0NC43IDIxNS42QTM0LjkgMzQuOSAwIDAgMCA5NTcuNCAyMzUuNVpNOTY3LjQgMTc0LjhBMTcuMyAxNy4zIDAgMCAxIDk3Ny4xIDE2NC42QTI3LjIgMjcuMiAwIDAgMSA5NjYuMSAxNTMuMEEyMy4wIDIzLjAgMCAwIDAgOTY3LjQgMTc0LjhaTTk0OC42IDEyMy4wQTExMy40IDExMy40IDAgMCAwIDk3NS40IDEzNC40QTE4LjAgMTguMCAwIDAgMSA5NzcuNCAxMTYuOUE5My43IDkzLjcgMCAwIDAgOTQ4LjYgMTIzLjBaTTk4MC40IDE0Ni42QTE1LjUgMTUuNSAwIDAgMSA5NzUuNCAxMzQuNEEyMi41IDIyLjUgMCAwIDAgOTY2LjEgMTUzLjBBMjkuNiAyOS42IDAgMCAxIDk4MC40IDE0Ni42Wk05MTAuMyAzNzEuMkExNy4xIDE3LjEgMCAwIDEgOTIxLjMgMzYwLjdBNDguNyA0OC43IDAgMCAxIDkwNy41IDM0Ni41QTI5LjEgMjkuMSAwIDAgMCA5MTAuMyAzNzEuMlpNOTg2LjQgLTg2LjVBMjguMCAyOC4wIDAgMCAxIDk3Mi4wIC05Ni4wQTIzOS4zIDIzOS4zIDAgMCAwIDk4Ny40IC05Ni41QTEwLjQgMTAuNCAwIDAgMCA5ODYuNCAtODYuNVpNOTg2LjQgLTg2LjVBMTAuMCAxMC4wIDAgMCAwIDk5MC4yIC03OC4wQTQxLjcgNDEuNyAwIDAgMCA5NzguNCAtNzMuMUExOS40IDE5LjQgMCAwIDEgOTg2LjQgLTg2LjVaTTk4Ny40IC05Ni41QTIzOS4zIDIzOS4zIDAgMCAxIDk3Mi4wIC05Ni4wQTMyLjggMzIuOCAwIDAgMSA5ODUuMiAtMTA1LjlBOS45IDkuOSAwIDAgMCA5ODcuNCAtOTYuNVpNOTc3LjQgLTExNi45QTI3LjIgMjcuMiAwIDAgMCA5ODcuNyAtMTEzLjdBOS4xIDkuMSAwIDAgMCA5ODUuMiAtMTA1LjlBMTUuOCAxNS44IDAgMCAxIDk3Ny40IC0xMTYuOVpNOTc3LjQgLTExNi45QTE4LjAgMTguMCAwIDAgMSA5NzUuNCAtMTM0LjRBMTYuNiAxNi42IDAgMCAwIDk4NC42IC0xMjYuN0ExNy4xIDE3LjEgMCAwIDAgOTc3LjQgLTExNi45Wk05ODguNSAtNjEuN0ExOS42IDE5LjYgMCAwIDEgOTc4LjQgLTczLjFBNDYuMSA0Ni4xIDAgMCAwIDk5MC45IC03MC41QTkuNyA5LjcgMCAwIDAgOTg4LjUgLTYxLjdaTTk4MC40IC0xNDYuNkEyOS42IDI5LjYgMCAwIDEgOTY2LjEgLTE1My4wQTQzMS4zIDQzMS4zIDAgMCAxIDk4MC4zIC0xNTUuOEE5LjQgOS40IDAgMCAwIDk4MC40IC0xNDYuNlpNOTgwLjQgLTE0Ni42QTguOCA4LjggMCAwIDAgOTg0LjUgLTEzOS44QTI4LjAgMjguMCAwIDAgMCA5NzUuNCAtMTM0LjRBMTUuNSAxNS41IDAgMCAxIDk4MC40IC0xNDYuNlpNOTgwLjMgLTE1NS44QTQzMS4zIDQzMS4zIDAgMCAwIDk2Ni4xIC0xNTMuMEEyNy4yIDI3LjIgMCAwIDEgOTc3LjEgLTE2NC42QTkuNyA5LjcgMCAwIDAgOTgwLjMgLTE1NS44Wk05NjcuNCAtMTc0LjhBMzQuOSAzNC45IDAgMCAwIDk3OC44IC0xNzIuOUE5LjIgOS4yIDAgMCAwIDk3Ny4xIC0xNjQuNkExNy4zIDE3LjMgMCAwIDEgOTY3LjQgLTE3NC44Wk05NjMuOSAtMjIzLjJBMTEuMiAxMS4yIDAgMCAwIDk3MC42IC0yMTguMEExMy4xIDEzLjEgMCAwIDAgOTY1LjcgLTIxMC42QTEyLjkgMTIuOSAwIDAgMSA5NjMuOSAtMjIzLjJaTTk2MS44IC0xOTQuM0EyOS42IDI5LjYgMCAwIDEgOTcyLjAgLTIwMi41QTcuOCA3LjggMCAwIDAgOTc0LjIgLTE5NS4xQTk2LjAgOTYuMCAwIDAgMSA5NjEuOCAtMTk0LjNaTTk3My41IC0yMDguNkE3LjEgNy4xIDAgMCAwIDk3Mi4wIC0yMDIuNUExMS43IDExLjcgMCAwIDEgOTY1LjcgLTIxMC42QTE4LjYgMTguNiAwIDAgMCA5NzMuNSAtMjA4LjZaTTk3Ny43IC0xNzkuN0E0NS4yIDQ1LjIgMCAwIDAgOTY3LjQgLTE3NC44QTE3LjggMTcuOCAwIDAgMSA5NzMuOSAtMTg2LjdBOC42IDguNiAwIDAgMCA5NzcuNyAtMTc5LjdaTTk2MS44IC0xOTQuM0E5Ni4wIDk2LjAgMCAwIDAgOTc0LjIgLTE5NS4xQTguNyA4LjcgMCAwIDAgOTczLjkgLTE4Ni43QTIxLjQgMjEuNCAwIDAgMSA5NjEuOCAtMTk0LjNaTTk0Ni4xIDI3MS42QTE4LjYgMTguNiAwIDAgMCA5NTIuNyAyODEuM0ExMy4zIDEzLjMgMCAwIDAgOTQ0LjIgMjg3LjdBMTYuOCAxNi44IDAgMCAxIDk0Ni4xIDI3MS42Wk05NDYuMSAyNzEuNkExNS45IDE1LjkgMCAwIDEgOTU0LjkgMjYwLjFBMTAuNCAxMC40IDAgMCAwIDk1Ni45IDI2OC45QTIyLjUgMjIuNSAwIDAgMCA5NDYuMSAyNzEuNlpNOTU4LjIgMjQ5LjBBMTEuOCAxMS44IDAgMCAwIDk1NC45IDI2MC4xQTU3LjIgNTcuMiAwIDAgMSA5MzkuMCAyNDguN0E4MS40IDgxLjQgMCAwIDEgOTU4LjIgMjQ5LjBaTTk0NC4yIDI4Ny43QTEzLjQgMTMuNCAwIDAgMCA5NDcuNyAyOTcuNkExOC4wIDE4LjAgMCAwIDAgOTM3LjEgMzAyLjFBMTYuNiAxNi42IDAgMCAxIDk0NC4yIDI4Ny43Wk05MTkuNCAzMTcuMUE1Mi4wIDUyLjAgMCAwIDEgOTM4LjIgMzE2LjJBMTEuMyAxMS4zIDAgMCAwIDkzNS4wIDMyNi44QTg1LjQgODUuNCAwIDAgMSA5MTkuNCAzMTcuMVpNOTQ0LjUgMzEwLjFBMTAuMSAxMC4xIDAgMCAwIDkzOC4yIDMxNi4yQTE1LjUgMTUuNSAwIDAgMSA5MzcuMSAzMDIuMUEyMi41IDIyLjUgMCAwIDAgOTQ0LjUgMzEwLjFaTTkyNi4yIDM1MC4xQTExMy40IDExMy40IDAgMCAwIDkwNy41IDM0Ni41QTMxLjcgMzEuNyAwIDAgMSA5MjcuNCAzMzcuMUExMy43IDEzLjcgMCAwIDAgOTI2LjIgMzUwLjFaTTkxOS40IDMxNy4xQTg1LjQgODUuNCAwIDAgMCA5MzUuMCAzMjYuOEExMy42IDEzLjYgMCAwIDAgOTI3LjQgMzM3LjFBMjkuNiAyOS42IDAgMCAxIDkxOS40IDMxNy4xWk05NTcuNCAyMzUuNUExOC42IDE4LjYgMCAwIDAgOTY0LjMgMjQzLjBBMTAuMSAxMC4xIDAgMCAwIDk1OC4yIDI0OS4wQTE0LjQgMTQuNCAwIDAgMSA5NTcuNCAyMzUuNVpNOTU3LjQgMjM1LjVBMTQuNiAxNC42IDAgMCAxIDk2My45IDIyMy4yQTEwLjggMTAuOCAwIDAgMCA5NjYuOSAyMzEuNkExNy42IDE3LjYgMCAwIDAgOTU3LjQgMjM1LjVaTTkxMC4zIDM3MS4yQTE3LjEgMTcuMSAwIDAgMSA5MjEuMyAzNjAuN0ExMC43IDEwLjcgMCAwIDAgOTIyLjEgMzcwLjBBMjUuOSAyNS45IDAgMCAwIDkxMC4zIDM3MS4yWk05MjYuMiAzNTAuMUExMS45IDExLjkgMCAwIDAgOTIxLjMgMzYwLjdBNDguNyA0OC43IDAgMCAxIDkwNy41IDM0Ni41QTExMy40IDExMy40IDAgMCAxIDkyNi4yIDM1MC4xWk05MjcuNCAtMzM3LjFBMTYuOCAxNi44IDAgMCAxIDkzMi44IC0zNDUuMUExMC4wIDEwLjAgMCAwIDEgOTI2LjIgLTM1MC4xQTEzLjcgMTMuNyAwIDAgMCA5MjcuNCAtMzM3LjFaTTkyNy40IC0zMzcuMUExMy42IDEzLjYgMCAwIDAgOTM1LjAgLTMyNi44QTkuNyA5LjcgMCAwIDEgOTM2LjcgLTMzNC44QTE3LjIgMTcuMiAwIDAgMSA5MjcuNCAtMzM3LjFaTTkyNi4yIC0zNTAuMUExMC40IDEwLjQgMCAwIDEgOTI4LjggLTM1Ny41QTExLjkgMTEuOSAwIDAgMSA5MjEuMyAtMzYwLjdBMTEuOSAxMS45IDAgMCAwIDkyNi4yIC0zNTAuMVpNOTEwLjMgLTM3MS4yQTk2LjAgOTYuMCAwIDAgMSA5MjAuMSAtMzc2LjdBNy44IDcuOCAwIDAgMSA5MTUuOCAtMzgyLjhBMTkuNCAxOS40IDAgMCAwIDkxMC4zIC0zNzEuMlpNOTU0LjkgLTI2MC4xQTExLjggMTEuOCAwIDAgMCA5NTguMiAtMjQ5LjBBMTAuNyAxMC43IDAgMCAxIDk2MS44IC0yNTYuMEExMS4zIDExLjMgMCAwIDEgOTU0LjkgLTI2MC4xWk05NDEuNSAtMzIzLjFBMTAuMiAxMC4yIDAgMCAxIDkzNS4wIC0zMjYuOEExMS4zIDExLjMgMCAwIDAgOTM4LjIgLTMxNi4yQTExLjAgMTEuMCAwIDAgMSA5NDEuNSAtMzIzLjFaTTk0Ny4xIC0zMDQuM0ExMTMuNCAxMTMuNCAwIDAgMSA5MzcuMSAtMzAyLjFBMTguMCAxOC4wIDAgMCAwIDk0Ny43IC0yOTcuNkE2LjkgNi45IDAgMCAxIDk0Ny4xIC0zMDQuM1pNOTQ0LjIgLTI4Ny43QTMwLjUgMzAuNSAwIDAgMSA5NTEuNSAtMjkyLjZBNi43IDYuNyAwIDAgMSA5NDcuNyAtMjk3LjZBMTMuNCAxMy40IDAgMCAwIDk0NC4yIC0yODcuN1pNOTUzLjAgLTI4Ny42QTI5LjYgMjkuNiAwIDAgMSA5NDQuMiAtMjg3LjdBMTMuMyAxMy4zIDAgMCAwIDk1Mi43IC0yODEuM0E2LjggNi44IDAgMCAxIDk1My4wIC0yODcuNlpNOTQ2LjEgLTI3MS42QTEzMi44IDEzMi44IDAgMCAxIDk1NS44IC0yNzUuM0E3LjAgNy4wIDAgMCAxIDk1Mi43IC0yODEuM0ExOC42IDE4LjYgMCAwIDAgOTQ2LjEgLTI3MS42Wk05ODQuNiAxMjYuN0ExNi42IDE2LjYgMCAwIDAgOTc1LjQgMTM0LjRBNTAuNSA1MC41IDAgMCAxIDk4NS43IDEzMy43QTcuNSA3LjUgMCAwIDEgOTg0LjYgMTI2LjdaTTk4NC42IDEyNi43QTcuNSA3LjUgMCAwIDEgOTg3LjMgMTIwLjFBNTcuMiA1Ny4yIDAgMCAxIDk3Ny40IDExNi45QTE3LjEgMTcuMSAwIDAgMCA5ODQuNiAxMjYuN1pNOTg2LjQgODYuNUExMC40IDEwLjQgMCAwIDAgOTg3LjQgOTYuNUE4LjEgOC4xIDAgMCAxIDk5MS42IDkxLjVBMTEuOSAxMS45IDAgMCAxIDk4Ni40IDg2LjVaIi8+PHBhdGggZmlsbD0iIzA3NTQ3NCIgZD0iTTk4NS41IC0zMi4zQTE1LjUgMTUuNSAwIDAgMCA5OTMuMyAtMjQuOUExNC4wIDE0LjAgMCAwIDAgOTg2LjcgLTE2LjlBMTUuOCAxNS44IDAgMCAxIDk4NS41IC0zMi4zWk05ODUuNSAtMzIuM0ExNC4xIDE0LjEgMCAwIDEgOTkwLjcgLTQzLjVBOC40IDguNCAwIDAgMCA5OTQuMSAtMzYuOEEyMy4xIDIzLjEgMCAwIDAgOTg1LjUgLTMyLjNaTTk5MS4yIC01Mi41QTkuMiA5LjIgMCAwIDAgOTkwLjcgLTQzLjVBMzIuOCAzMi44IDAgMCAxIDk3Ni44IC01MC4yQTE0MS40IDE0MS40IDAgMCAxIDk5MS4yIC01Mi41Wk05ODguNSAtNjEuN0ExMC4wIDEwLjAgMCAwIDAgOTkxLjIgLTUyLjVBMTQxLjQgMTQxLjQgMCAwIDAgOTc2LjggLTUwLjJBMjUuNCAyNS40IDAgMCAxIDk4OC41IC02MS43Wk05ODYuNyAtMTYuOUExMy40IDEzLjQgMCAwIDAgOTkyLjcgLTcuNUEyMy4xIDIzLjEgMCAwIDAgOTgyLjEgLTAuMEExOC42IDE4LjYgMCAwIDEgOTg2LjcgLTE2LjlaTTk5Mi43IDcuNUExMy40IDEzLjQgMCAwIDAgOTg2LjcgMTYuOUExOC42IDE4LjYgMCAwIDEgOTgyLjEgMC4wQTIzLjEgMjMuMSAwIDAgMCA5OTIuNyA3LjVaTTk2MS44IDE5NC4zQTIxLjQgMjEuNCAwIDAgMSA5NzMuOSAxODYuN0E4LjcgOC43IDAgMCAwIDk3NC4yIDE5NS4xQTk2LjAgOTYuMCAwIDAgMCA5NjEuOCAxOTQuM1pNOTc3LjcgMTc5LjdBOC42IDguNiAwIDAgMCA5NzMuOSAxODYuN0ExNy44IDE3LjggMCAwIDEgOTY3LjQgMTc0LjhBNDUuMiA0NS4yIDAgMCAwIDk3Ny43IDE3OS43Wk05NzMuNSAyMDguNkExOC42IDE4LjYgMCAwIDAgOTY1LjcgMjEwLjZBMTEuNyAxMS43IDAgMCAxIDk3Mi4wIDIwMi41QTcuMSA3LjEgMCAwIDAgOTczLjUgMjA4LjZaTTk2MS44IDE5NC4zQTk2LjAgOTYuMCAwIDAgMSA5NzQuMiAxOTUuMUE3LjggNy44IDAgMCAwIDk3Mi4wIDIwMi41QTI5LjYgMjkuNiAwIDAgMSA5NjEuOCAxOTQuM1pNOTYzLjkgMjIzLjJBMTIuOSAxMi45IDAgMCAxIDk2NS43IDIxMC42QTEzLjEgMTMuMSAwIDAgMCA5NzAuNiAyMTguMEExMS4yIDExLjIgMCAwIDAgOTYzLjkgMjIzLjJaTTk2Ny40IDE3NC44QTE3LjMgMTcuMyAwIDAgMSA5NzcuMSAxNjQuNkE5LjIgOS4yIDAgMCAwIDk3OC44IDE3Mi45QTM0LjkgMzQuOSAwIDAgMCA5NjcuNCAxNzQuOFpNOTgwLjMgMTU1LjhBOS43IDkuNyAwIDAgMCA5NzcuMSAxNjQuNkEyNy4yIDI3LjIgMCAwIDEgOTY2LjEgMTUzLjBBNDMxLjMgNDMxLjMgMCAwIDAgOTgwLjMgMTU1LjhaTTk4NC42IDEyNi43QTE2LjYgMTYuNiAwIDAgMCA5NzUuNCAxMzQuNEExOC4wIDE4LjAgMCAwIDEgOTc3LjQgMTE2LjlBMTcuMSAxNy4xIDAgMCAwIDk4NC42IDEyNi43Wk05ODAuNCAxNDYuNkExNS41IDE1LjUgMCAwIDEgOTc1LjQgMTM0LjRBMjguMCAyOC4wIDAgMCAwIDk4NC41IDEzOS44QTguOCA4LjggMCAwIDAgOTgwLjQgMTQ2LjZaTTk4MC40IDE0Ni42QTkuNCA5LjQgMCAwIDAgOTgwLjMgMTU1LjhBNDMxLjMgNDMxLjMgMCAwIDEgOTY2LjEgMTUzLjBBMjkuNiAyOS42IDAgMCAxIDk4MC40IDE0Ni42Wk05ODguNSA2MS43QTI1LjQgMjUuNCAwIDAgMSA5NzYuOCA1MC4yQTE0MS40IDE0MS40IDAgMCAwIDk5MS4yIDUyLjVBMTAuMCAxMC4wIDAgMCAwIDk4OC41IDYxLjdaTTk4OC41IDYxLjdBOS43IDkuNyAwIDAgMCA5OTAuOSA3MC41QTQ2LjEgNDYuMSAwIDAgMCA5NzguNCA3My4xQTE5LjYgMTkuNiAwIDAgMSA5ODguNSA2MS43Wk05OTEuMiA1Mi41QTE0MS40IDE0MS40IDAgMCAxIDk3Ni44IDUwLjJBMzIuOCAzMi44IDAgMCAxIDk5MC43IDQzLjVBOS4yIDkuMiAwIDAgMCA5OTEuMiA1Mi41Wk05ODUuNSAzMi4zQTIzLjEgMjMuMSAwIDAgMCA5OTQuMSAzNi44QTguNCA4LjQgMCAwIDAgOTkwLjcgNDMuNUExNC4xIDE0LjEgMCAwIDEgOTg1LjUgMzIuM1pNOTg1LjUgMzIuM0ExNS44IDE1LjggMCAwIDEgOTg2LjcgMTYuOUExNC4wIDE0LjAgMCAwIDAgOTkzLjMgMjQuOUExNS41IDE1LjUgMCAwIDAgOTg1LjUgMzIuM1pNOTc3LjQgMTE2LjlBMTUuOCAxNS44IDAgMCAxIDk4NS4yIDEwNS45QTkuMSA5LjEgMCAwIDAgOTg3LjcgMTEzLjdBMjcuMiAyNy4yIDAgMCAwIDk3Ny40IDExNi45Wk05ODcuNCA5Ni41QTkuOSA5LjkgMCAwIDAgOTg1LjIgMTA1LjlBMzIuOCAzMi44IDAgMCAxIDk3Mi4wIDk2LjBBMjM5LjMgMjM5LjMgMCAwIDEgOTg3LjQgOTYuNVpNOTg2LjQgODYuNUExOS40IDE5LjQgMCAwIDEgOTc4LjQgNzMuMUE0MS43IDQxLjcgMCAwIDAgOTkwLjIgNzguMEExMC4wIDEwLjAgMCAwIDAgOTg2LjQgODYuNVpNOTg2LjQgODYuNUExMC40IDEwLjQgMCAwIDAgOTg3LjQgOTYuNUEyMzkuMyAyMzkuMyAwIDAgMCA5NzIuMCA5Ni4wQTI4LjAgMjguMCAwIDAgMSA5ODYuNCA4Ni41Wk05ODYuNCAtODYuNUExMS45IDExLjkgMCAwIDEgOTkxLjYgLTkxLjVBOC4xIDguMSAwIDAgMSA5ODcuNCAtOTYuNUExMC40IDEwLjQgMCAwIDAgOTg2LjQgLTg2LjVaTTk4NS43IC0xMzMuN0E1MC41IDUwLjUgMCAwIDEgOTc1LjQgLTEzNC40QTE2LjYgMTYuNiAwIDAgMCA5ODQuNiAtMTI2LjdBNy41IDcuNSAwIDAgMSA5ODUuNyAtMTMzLjdaTTk3Ny40IC0xMTYuOUE1Ny4yIDU3LjIgMCAwIDEgOTg3LjMgLTEyMC4xQTcuNSA3LjUgMCAwIDEgOTg0LjYgLTEyNi43QTE3LjEgMTcuMSAwIDAgMCA5NzcuNCAtMTE2LjlaTTk4NS41IC0zMi4zQTE1LjUgMTUuNSAwIDAgMCA5OTMuMyAtMjQuOUE2LjYgNi42IDAgMCAxIDk5NC43IC0zMS4xQTU5LjEgNTkuMSAwIDAgMSA5ODUuNSAtMzIuM1pNOTk1LjIgLTE5LjFBNi41IDYuNSAwIDAgMSA5OTMuMyAtMjQuOUExNC4wIDE0LjAgMCAwIDAgOTg2LjcgLTE2LjlBMzguOSAzOC45IDAgMCAxIDk5NS4yIC0xOS4xWk05ODYuNyAtMTYuOUExMy40IDEzLjQgMCAwIDAgOTkyLjcgLTcuNUE3LjMgNy4zIDAgMCAxIDk5NS4xIC0xMy43QTI1LjQgMjUuNCAwIDAgMSA5ODYuNyAtMTYuOVpNOTkzLjkgLTAuMEE3LjggNy44IDAgMCAxIDk5Mi43IC03LjVBMjMuMSAyMy4xIDAgMCAwIDk4Mi4xIC0wLjBMOTkzLjkgLTAuMFpNOTkyLjcgNy41QTEzLjQgMTMuNCAwIDAgMCA5ODYuNyAxNi45QTI1LjQgMjUuNCAwIDAgMSA5OTUuMSAxMy43QTcuMyA3LjMgMCAwIDEgOTkyLjcgNy41Wk05OTIuNyA3LjVBNy44IDcuOCAwIDAgMSA5OTMuOSAwLjBMOTgyLjEgMC4wQTIzLjEgMjMuMSAwIDAgMCA5OTIuNyA3LjVaTTk5NS4yIDE5LjFBMzguOSAzOC45IDAgMCAxIDk4Ni43IDE2LjlBMTQuMCAxNC4wIDAgMCAwIDk5My4zIDI0LjlBNi41IDYuNSAwIDAgMSA5OTUuMiAxOS4xWk05ODUuNSAzMi4zQTU5LjEgNTkuMSAwIDAgMSA5OTQuNyAzMS4xQTYuNiA2LjYgMCAwIDEgOTkzLjMgMjQuOUExNS41IDE1LjUgMCAwIDAgOTg1LjUgMzIuM1oiLz48L2c+CjxsaW5lYXJHcmFkaWVudCBpZD0ibGlnaHQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iNDYlIiB5Mj0iMTAwJSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Y4ZmNmZiIgc3RvcC1vcGFjaXR5PSIuNjciLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2Q1ZjFmNSIgc3RvcC1vcGFjaXR5PSIuMTEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNjQ4NmQiIHN0b3Atb3BhY2l0eT0iLjQ2Ii8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPjxjaXJjbGUgcj0iMTAwMCIgZmlsbD0iI2I5ZTJlYyIvPjxnIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InJvdGF0ZSgtOCkiPjx1c2UgeGxpbms6aHJlZj0iI3NlY3RvciIgdHJhbnNmb3JtPSJyb3RhdGUoMC4wMDAwMCkiLz48dXNlIHhsaW5rOmhyZWY9IiNzZWN0b3IiIHRyYW5zZm9ybT0icm90YXRlKDUxLjQyODU3KSIvPjx1c2UgeGxpbms6aHJlZj0iI3NlY3RvciIgdHJhbnNmb3JtPSJyb3RhdGUoMTAyLjg1NzE0KSIvPjx1c2UgeGxpbms6aHJlZj0iI3NlY3RvciIgdHJhbnNmb3JtPSJyb3RhdGUoMTU0LjI4NTcxKSIvPjx1c2UgeGxpbms6aHJlZj0iI3NlY3RvciIgdHJhbnNmb3JtPSJyb3RhdGUoMjA1LjcxNDI5KSIvPjx1c2UgeGxpbms6aHJlZj0iI3NlY3RvciIgdHJhbnNmb3JtPSJyb3RhdGUoMjU3LjE0Mjg2KSIvPjx1c2UgeGxpbms6aHJlZj0iI3NlY3RvciIgdHJhbnNmb3JtPSJyb3RhdGUoMzA4LjU3MTQzKSIvPjwvZz48Y2lyY2xlIHI9IjEwMDAiIGZpbGw9InVybCgjbGlnaHQpIi8+PC9zdmc+" alt="A tiling of the Poincaré disk by congruent hyperbolic triangles" width="360" height="360">
+        <div class="bio">
+          <p>I am a <em>postdoctoral researcher in mathematics</em> at SISSA in Trieste, Italy, where I work with <a href="https://www.math.sissa.it/users/nicola-gigli/index.html">Nicola Gigli</a>. My research focuses on <em>metric geometry</em> and <em>optimal transport</em>. I am particularly interested in sharp functional inequalities and rigidity in nonsmooth spaces. I also work on Lorentzian geometry.</p>
+          <p>I received my PhD in mathematics from the University of Science and Technology of China in 2026 under the supervision of <a href="https://sites.google.com/site/bangxianhanspage/">Bang-Xian Han</a>.</p>
+
+          <h2>Contact information</h2>
+          <address>
+            Dr. Zhe-Feng Xu<br>
+            Mathematics Area, SISSA<br>
+            Via Bonomea 265<br>
+            34136 Trieste, Italy<br>
+            <a href="mailto:zxu@sissa.it">zxu@sissa.it</a>
+          </address>
+          <div class="resources">
+            <a href="#publications">Publications and preprints</a>
+            <a href="https://github.com/ZhefengXu">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="page" id="awards" aria-labelledby="awards-title">
+      <h2 id="awards-title">Awards and scholarships</h2>
+      <h3>University of Science and Technology of China</h3>
+      <ul>
+        <li>National Scholarship</li>
+        <li>Baosteel Scholarship</li>
+        <li>Outstanding Graduate of Anhui Province</li>
+        <li>Outstanding Graduate of the University</li>
+        <li>Academic Merit Scholarship (six times)</li>
+      </ul>
+    </section>
+
+    <!-- INVITED TALKS -->
+    <section class="page" id="invited-talks" aria-labelledby="talks-title">
+      <h2 id="talks-title">Invited talks</h2>
+      <dl class="timeline events">
+        <div class="entry">
+          <dt>October 2026</dt>
+          <dd><strong>Seminar on Geometric Analysis</strong><br>Xiamen University, Xiamen, China</dd>
+        </div>
+        <div class="entry">
+          <dt>July 2025</dt>
+          <dd><strong>Young Scholars’ Forum on Geometric Analysis</strong><br>Xiamen University, Xiamen, China</dd>
+        </div>
+        <div class="entry">
+          <dt>November 2023</dt>
+          <dd><strong>Workshop on Spectral Geometry</strong><br>Fudan University, Shanghai, China</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ORGANIZED CONFERENCES -->
+    <section class="page" id="organized-conferences" aria-labelledby="conferences-title">
+      <h2 id="conferences-title">Organized conferences</h2>
+      <dl class="timeline events">
+        <div class="entry">
+          <dt>October 2026</dt>
+          <dd><strong>Workshop on Geometric Analysis for Young Scholars</strong><br>Shandong University, Jinan, China</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- VISIT -->
+    <section class="page" id="visit" aria-labelledby="visit-title">
+      <h2 id="visit-title">Research visits</h2>
+      <dl class="timeline events">
+        <div class="entry">
+          <dt><time datetime="2026-09-18">Sept. 18</time> – <time datetime="2026-11-26">Nov. 26, 2026</time></dt>
+          <dd>
+            <span class="place"><strong>Westlake University</strong>, Hangzhou, China</span>
+            <dl class="visit-details">
+              <dt>Host</dt>
+              <dd>Prof. <a href="https://its.westlake.edu.cn/info/1108/2499.htm">Xu-Jia Wang</a></dd>
+              <dt>Research topic</dt>
+              <dd>Optimal Transport and Geometric Functional Inequalities</dd>
+            </dl>
+          </dd>
+        </div>
+        <div class="entry">
+          <dt><time datetime="2024-09">Sept. 2024</time> – <time datetime="2026-07">Jul. 2026</time></dt>
+          <dd>
+            <span class="place"><strong>SISSA</strong>, Trieste, Italy</span>
+            <dl class="visit-details">
+              <dt>Position</dt>
+              <dd>Visiting PhD student</dd>
+              <dt>Supervisor</dt>
+              <dd>Prof. <a href="https://www.math.sissa.it/users/nicola-gigli/index.html">Nicola Gigli</a></dd>
+              <dt>Research interests</dt>
+              <dd>Lorentzian geometry</dd>
+            </dl>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section class="page" id="publications" aria-labelledby="papers">
+      <h2 id="papers">Papers &amp; preprints</h2>
+      <ol role="list">
+        <!-- 复制一组 li 即可添加新文章。编号自动更新。 -->
+        <li>
+          <a class="title" href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">On the Fejes Tóth problem in dimension three</a>
+          <p>With Shibing Chen and Yeyao Hu. 2026.
+            <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth.pdf">PDF</a>
+            <a href="https://github.com/ZhefengXu/On-the-Fejes-Toth-problem-in-dimension-three">GitHub</a>
+            <a href="https://zhefengxu.github.io/On-the-Fejes-Toth-problem-in-dimension-three/FejesToth/FejesToth_Lean.zip">Lean</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://github.com/ZhefengXu/Sharp-Sobolev-stability-on-RCD-0-N-/blob/main/Sharp%20Sobolev%20stability%20under%20nonnegative%20Ricci%20curvature.pdf">Sharp Sobolev stability under nonnegative Ricci curvature</a>
+          <p>2026.
+            <a href="https://github.com/ZhefengXu/Sharp-Sobolev-stability-on-RCD-0-N-/blob/main/Sharp%20Sobolev%20stability%20under%20nonnegative%20Ricci%20curvature.pdf">PDF</a>
+            <a href="https://github.com/ZhefengXu/Sharp-Sobolev-stability-on-RCD-0-N-">GitHub</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2612.32609">Ptolemy inequalities and upper curvature bounds</a>
+          <p>2026.
+            <a href="https://arxiv.org/abs/2612.32609">arXiv:2612.32609</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2612.13811">The critical case of the spherical and Euclidean multi-bubble inequalities</a>
+          <p>2026.
+            <a href="https://arxiv.org/abs/2612.13811">arXiv:2612.13811</a>
+            <a href="https://www.researchgate.net/publication/418122572_THE_CRITICAL_CASE_OF_THE_SPHERICAL_AND_EUCLIDEAN_MULTI-BUBBLE_INEQUALITIES" title="First version, November 2026">ResearchGate</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2610.13052">Sharp Sobolev inequalities on minimal immersions via optimal transport</a>
+          <p>With Zhuo-Nan Zhu. 2026.
+            <a href="https://arxiv.org/abs/2610.13052">arXiv:2610.13052</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2608.27248">Optimal Transport and the ABP Method in Higher Codimension</a>
+          <p>With Bang-Xian Han. 2026.
+            <a href="https://arxiv.org/abs/2608.27248">arXiv:2608.27248</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2608.04718">Ideal points, directed completion and the case of the maximally extended Schwarzschild spacetime</a>
+          <p>With Nicola Gigli, Argam Ohanyan, Marco Picerni, and Matteo Zanardini. 2026.
+            <a href="https://arxiv.org/abs/2608.04718">arXiv:2608.04718</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2606.30579">The many-body Blaschke–Santaló type inequality via optimal transport</a>
+          <p>With Shibing Chen, Yuanyuan Li, and Dongmeng Xi. 2026.
+            <a href="https://arxiv.org/abs/2606.30579">arXiv:2606.30579</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2606.17834">Total curvature and length estimates for timelike curves in Lorentzian length spaces</a>
+          <p>With Darius Erös and Felix Rott. 2026.
+            <a href="https://arxiv.org/abs/2606.17834">arXiv:2606.17834</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2605.09334">The Mahler Conjecture in Three Dimensions</a>
+          <p>With Shibing Chen, Yuanyuan Li, and Dongmeng Xi. 2026.
+            <a href="https://arxiv.org/abs/2605.09334">arXiv:2605.09334</a>
+            <a href="https://arxiv.org/abs/2605.09334v1" title="Earlier version of the non-symmetric case">Non-symmetric case</a>
+            <a href="https://arxiv.org/abs/2605.13795" title="Earlier version of the symmetric case">Symmetric case</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2602.06853">L²-Caffarelli–Kohn–Nirenberg inequalities on metric measure spaces</a>
+          <p>With Ye Zhang. 2026.
+            <a href="https://arxiv.org/abs/2602.06853">arXiv:2602.06853</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2601.21596">Lorentz meets Ptolemy</a>
+          <p>With Felix Rott and Matteo Zanardini. 2026.
+            <a href="https://arxiv.org/abs/2601.21596">arXiv:2601.21596</a>
+            <a href="https://doi.org/10.1090/tran/9861" title="Transactions of the American Mathematical Society (2026)">Trans. Amer. Math. Soc.</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2504.16657">A new characterization of Sobolev spaces on Lipschitz differentiability spaces</a>
+          <p>With Bang-Xian Han and Zhuo-Nan Zhu. 2026.
+            <a href="https://arxiv.org/abs/2504.16657">arXiv:2504.16657</a>
+            <a href="https://doi.org/10.1007/s00526-026-03452-9" title="Calculus of Variations and Partial Differential Equations (2026)">Calc. Var. Partial Differential Equations.</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://doi.org/10.1007/s11118-024-10179-9">Maz’ya–Shaposhnikova Meet Bishop–Gromov</a>
+          <p>With Bang-Xian Han, Andrea Pinamonti, and Kilian Zambanini. 2025.
+            <a href="https://doi.org/10.1007/s11118-024-10179-9" title="Potential Analysis 63 (2025), 513–529">Potential Anal.</a>
+            <a href="https://www.researchgate.net/publication/387490256_Maz%27ya-Shaposhnikova_Meet_Bishop-Gromov" title="Full text">ResearchGate</a>
+          </p>
+        </li>
+        <li>
+          <a class="title" href="https://arxiv.org/pdf/2309.00847">Sharp uncertainty principles on metric measure spaces</a>
+          <p>With Bang-Xian Han. 2024.
+            <a href="https://arxiv.org/abs/2309.00847">arXiv:2309.00847</a>
+            <a href="https://doi.org/10.1007/s00526-024-02705-9" title="Calculus of Variations and Partial Differential Equations 63 (2024), no. 4, article 104">Calc. Var. Partial Differential Equations.</a>
+          </p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const main = document.querySelector('main');
+      const pages = Array.from(main.querySelectorAll('.page'));
+      const navigation = document.querySelectorAll('nav a[href^="#"]');
+      const baseTitle = document.title;
+      function display(moveFocus) {
+        const id = location.hash.slice(1) || 'home';
+        if (id === 'content' && document.body.classList.contains('interactive')) {
+          main.focus();
+          return;
+        }
+        if (id === 'cv') {
+          location.replace(document.getElementById('cv').href);
+          return;
+        }
+        const target = document.getElementById(id);
+        const page = target?.closest('.page') || pages[0];
+        for (const item of pages) item.hidden = item !== page;
+        for (const a of navigation) {
+          if (a.hash === '#' + page.id) {
+            a.setAttribute('aria-current', 'page');
+            document.title = page.id === 'home' ? baseTitle : a.textContent + ' | Zhe-Feng Xu';
+          } else a.removeAttribute('aria-current');
+        }
+        document.body.classList.add('interactive');
+        document.body.classList.toggle('reading', page.id === 'publications');
+        if (moveFocus) main.focus({preventScroll:true});
+        window.scrollTo(0,0);
+      }
+      window.addEventListener('hashchange', () => display(true));
+      document.addEventListener('click', event => {
+        const a = event.target.closest('a[href^="#"]');
+        if (a && a.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+          event.preventDefault();
+          display(true);
+        }
+      });
+      display(false);
+    })();
+  </script>
 </body>
 </html>
